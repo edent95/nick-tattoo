@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NICK TATTOO STUDIO · Fine line · Floral · Brushwork · Kuala Lumpur</title>
+<meta name="description" content="Nick Tattoo Studio：吉隆坡 Pandan Perdana 的私人紋身工作室。細線、花卉與 Brushwork，也做 Freehand。Instagram 私訊 @nick.ink_ 預約。">
+<meta property="og:title" content="NICK TATTOO STUDIO">
+<meta property="og:description" content="Fine line · Floral · Brushwork. Pandan Perdana, Kuala Lumpur. Booking via Instagram @nick.ink_">
+<meta property="og:image" content="https://nick.tattoo/assets/work/peony-back.jpg">
+<meta property="og:url" content="https://nick.tattoo/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://nick.tattoo/">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=IBM+Plex+Mono:wght@400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0e0e; --bg-2:#161616; --ink:#ededed; --muted:#9a9a9a; --line:#2c2c2c;
+  --red:#c8463a; --max:1200px;
+  --display:'Oswald','Arial Narrow',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --serif:'Noto Serif TC','Songti TC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.9;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.display{font-family:var(--display);font-weight:300;letter-spacing:.14em;text-transform:uppercase;line-height:1.05}
+
+/* both languages live in the markup; the toggle hides one */
+html[data-lang="zh"] [lang="en"]:not(html){display:none}
+html[data-lang="en"] [lang="zh-Hant"]:not(html){display:none}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);transition:background .3s}
+.nav.solid{background:rgba(14,14,14,.92);backdrop-filter:blur(6px)}
+.brand{font-family:var(--display);font-weight:400;letter-spacing:.3em;font-size:18px;text-decoration:none}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:var(--muted);margin-top:2px}
+.nav-r{display:flex;align-items:center;gap:clamp(14px,3vw,32px)}
+.nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none}
+.nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:7px 10px;min-width:36px;min-height:32px;cursor:pointer;transition:background .2s,color .2s}
+html[data-lang="zh"] .lang [data-set="zh"],html[data-lang="en"] .lang [data-set="en"]{background:var(--ink);color:var(--bg)}
+@media (max-width:640px){.nav ul{display:none}}
+
+/* buttons */
+.btn{display:inline-block;border:1px solid var(--ink);padding:14px 26px;text-decoration:none;font-family:var(--display);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:15px;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.98)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;--x:62%;--y:42%}
+.hero-bg,.hero-lit{position:absolute;inset:0;background:url(assets/work/peony-back.jpg) center 30%/cover;transform:scale(1.08);animation:drift 18s ease-out forwards}
+.hero-bg{filter:grayscale(1) contrast(1.05) brightness(.38)}
+/* the same photo, brighter, seen only inside the moving pool of light */
+.hero-lit{filter:grayscale(1) contrast(1.1) brightness(.95);
+  -webkit-mask-image:radial-gradient(circle min(30vw,340px) at var(--x) var(--y),#000 0,rgba(0,0,0,.55) 38%,transparent 72%);
+          mask-image:radial-gradient(circle min(30vw,340px) at var(--x) var(--y),#000 0,rgba(0,0,0,.55) 38%,transparent 72%)}
+.hero-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle min(36vw,420px) at var(--x) var(--y),rgba(255,236,214,.10),transparent 65%)}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.2),rgba(14,14,14,.1) 50%,var(--bg));pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:0 20px}
+.enso{position:absolute;left:50%;top:50%;width:min(96vw,680px);transform:translate(-50%,-52%) rotate(-18deg);z-index:1;opacity:.28;pointer-events:none}
+.enso path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1{font-size:clamp(44px,11vw,120px)}
+.hero .sub{margin:22px 0 36px;color:#cfcfcf}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted)}
+.scroll-cue::after{content:"";display:block;width:1px;height:40px;margin:10px auto 0;background:var(--muted);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* sections */
+section{padding:clamp(72px,12vw,140px) clamp(16px,4vw,40px)}
+.wrap{max-width:var(--max);margin:0 auto}
+.kicker{color:var(--muted);margin-bottom:14px}
+.h2{font-size:clamp(34px,6vw,64px);margin-bottom:28px}
+/* a band of light passes across each heading once it appears */
+.shine{background:linear-gradient(100deg,var(--ink) 40%,#fff 50%,var(--ink) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.shine.in{animation:shine 1.8s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.lead{max-width:640px;color:#d6d6d6}
+.lead p+p{margin-top:1em}
+
+/* ── code-drawn icons: drawn stroke by stroke when seen, then one small gesture on loop ── */
+.ico{width:40px;height:40px;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,.05,.3,1)}
+.ico .d:nth-child(2){transition-delay:.15s}.ico .d:nth-child(3){transition-delay:.3s}.ico .d:nth-child(4){transition-delay:.45s}
+.on .ico .d,.in .ico .d{stroke-dashoffset:0}
+.ico .acc{stroke:var(--red)}
+.ico .fillr{fill:var(--red);stroke:none}
+.ico .loop{animation-play-state:paused}
+.on .ico .loop,.in .ico .loop{animation-play-state:running}
+@keyframes look{0%,20%{transform:translateX(0)}35%,55%{transform:translateX(-3px)}70%,90%{transform:translateX(3px)}100%{transform:translateX(0)}}
+@keyframes sketch{0%{stroke-dashoffset:1}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes handle{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-5px)}}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(9px);opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes press{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes dash{0%{transform:translateX(-4px);opacity:0}30%{opacity:1}100%{transform:translateX(6px);opacity:0}}
+@keyframes level{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes lift{0%,30%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1);opacity:1}}
+@keyframes ping{0%{r:2;opacity:1}100%{r:8;opacity:0}}
+@keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes glint{0%,60%,100%{opacity:.2}75%{opacity:1}}
+.l-look{animation:look 4s ease-in-out infinite}
+.l-sketch{stroke-dasharray:1;animation:sketch 3s ease-in-out infinite}
+.l-handle{animation:handle 2.6s ease-in-out infinite}
+.l-drip{animation:drip 2.2s ease-in infinite}
+.l-press{animation:press 1.6s ease-in-out infinite}
+.l-dash{animation:dash 1.4s linear infinite}.l-dash:nth-of-type(2){animation-delay:.25s}.l-dash:nth-of-type(3){animation-delay:.5s}
+.l-level{transform-origin:20px 30px;transform-box:view-box;animation:level 3s ease-in-out infinite}
+.l-lift{stroke-dasharray:1;animation:lift 2.8s ease-out infinite}
+.l-twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2s ease-in-out infinite}
+.l-ping{animation:ping 1.8s ease-out infinite}
+.l-slide{animation:slide 3s ease-in-out infinite}
+.l-glint{animation:glint 3.2s ease-in-out infinite}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about figure{position:relative}
+.about figure img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(1)}
+.about figcaption{margin-top:10px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tags span{border:1px solid var(--line);padding:6px 12px}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+.tile{position:relative;overflow:hidden;cursor:zoom-in;background:var(--bg-2);border:0;padding:0;color:inherit;aspect-ratio:1;--gx:50%;--gy:50%}
+.tile img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* glare that follows the pointer, like light catching a print */
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;
+  background:radial-gradient(circle 55% at var(--gx) var(--gy),rgba(255,255,255,.75),rgba(255,255,255,.12) 45%,transparent 70%)}
+.tile:hover::after{opacity:1}
+.tile:hover img,.tile:focus-visible img{filter:grayscale(0);transform:scale(1.04)}
+.tile .cap{position:absolute;left:10px;bottom:8px;opacity:0;transition:opacity .3s;text-shadow:0 1px 6px #000;z-index:1}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1}
+.tile:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
+@media (hover:none){.tile img{filter:grayscale(.15)}.tile .cap{opacity:1}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* flashes */
+.flash{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.flash-card{position:relative;aspect-ratio:4/5;background:#d9d7d3;overflow:hidden}
+.flash-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.08);mix-blend-mode:multiply}
+.flash-card .stamp{position:absolute;right:8%;top:42%;color:#151515;text-align:center;font-family:var(--display);font-weight:300;font-size:clamp(18px,2vw,26px);letter-spacing:.22em;line-height:1.2}
+.flash-card .demo{position:absolute;left:10px;bottom:8px;color:#4a4a4a;font-size:10px}
+/* a slow sheen crossing the paper */
+.flash-card::after{content:"";position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-60%);animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+@media (max-width:820px){.flash{grid-template-columns:1fr}}
+
+/* process */
+.process{background:var(--bg-2)}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:48px 0 56px}
+.track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:7px;height:1px;background:var(--line)}
+.track .fill{position:absolute;left:12.5%;top:7px;height:1px;width:0;background:var(--red);transition:width 3.2s linear}
+.track .dot{position:absolute;top:0;left:12.5%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(200,70,58,.18),0 0 24px 4px rgba(200,70,58,.35);transition:left 3.2s linear}
+.track.go .fill{width:75%}
+.track.go .dot{left:87.5%}
+.step{text-align:center;padding:30px 8px 0;position:relative}
+.step::before{content:"";position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--line);transition:background .3s}
+.step.on::before{background:var(--ink)}
+.step .ico{display:block;margin:0 auto 12px;color:var(--muted);transition:color .5s}
+.step.on .ico{color:var(--ink)}
+.step b{display:block;font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.step span{display:block;font-size:15px;margin-top:6px;opacity:.45;transition:opacity .4s}
+.step.on span{opacity:1}
+@media (max-width:640px){
+  .track{grid-template-columns:1fr;margin:36px 0 40px;padding-left:34px}
+  .track::before{left:7px;right:auto;top:12px;bottom:12px;width:1px;height:auto}
+  .track .fill{left:7px;top:12px;width:1px;height:0;transition:height 3.2s linear}
+  .track.go .fill{width:1px;height:calc(100% - 24px)}
+  .track .dot{left:7px;top:12px;transition:top 3.2s linear;margin-left:-7px;margin-top:-7px}
+  .track.go .dot{left:7px;top:calc(100% - 12px)}
+  .step{text-align:left;padding:10px 0;display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:center}
+  .step .ico{grid-row:span 2;margin:0}
+  .step span{margin-top:0}
+  .step::before{left:-27px;top:50%}
+}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pair figure{position:relative;overflow:hidden}
+.pair img{aspect-ratio:3/4;object-fit:cover;width:100%}
+/* light sweeps across each photo as it appears */
+.pair figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,240,220,.28) 50%,transparent 65%);transform:translateX(-110%)}
+.pair.in figure::after{animation:sweep 1.6s .3s cubic-bezier(.4,0,.2,1) forwards}
+.pair.in figure:last-child::after{animation-delay:.6s}
+@keyframes sweep{to{transform:translateX(110%)}}
+.pair figcaption{position:absolute;left:8px;top:8px;background:rgba(14,14,14,.75);padding:3px 8px;z-index:1}
+.pair figure:first-child figcaption{color:#ff8a7e}
+.note{margin-top:14px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:none}
+@media (max-width:820px){.pairs{grid-template-columns:1fr}}
+
+/* brushwork */
+.brush{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+.brush .stack{position:relative;aspect-ratio:4/5}
+.brush .stack img{position:absolute;object-fit:cover;filter:grayscale(1)}
+.brush .stack img:first-child{left:0;top:0;width:68%;height:82%}
+.brush .stack img:last-child{right:0;bottom:0;width:52%;height:62%;border:6px solid var(--bg)}
+.factors{margin-top:30px;border-top:1px solid var(--line)}
+.factors li{list-style:none;display:flex;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.factors .ico{color:var(--ink)}
+.factors li span:last-child{color:var(--muted);text-align:right;margin-left:auto}
+@media (max-width:820px){.brush{grid-template-columns:1fr}.brush .stack{order:-1}}
+
+/* book */
+.book{text-align:center;border-top:1px solid var(--line)}
+.book .lead{margin:0 auto 40px}
+.checklist{max-width:520px;margin:0 auto 44px;text-align:left;counter-reset:c}
+.checklist li{list-style:none;display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);opacity:.25;transition:opacity .5s}
+.checklist li.in{opacity:1}
+.checklist li::before{counter-increment:c;content:"0" counter(c);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.checklist .ico{width:34px;height:34px}
+.checklist li i{margin-left:auto;font-style:normal;color:var(--red);transform:scale(.4);opacity:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.checklist li.in i{transform:scale(1);opacity:1}
+.loc{margin-top:48px;color:var(--muted)}
+.loc b{display:block;font-family:var(--display);font-weight:300;letter-spacing:.16em;color:var(--ink);font-size:20px;text-transform:uppercase;margin-bottom:4px}
+
+footer{border-top:1px solid var(--line);padding:40px clamp(16px,4vw,40px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.95)}
+dialog .lb{width:100%;height:100%;display:grid;place-items:center;padding:56px 16px}
+dialog img{max-height:calc(100vh - 112px);width:auto;max-width:100%;object-fit:contain}
+dialog button{position:fixed;background:none;border:0;color:var(--ink);cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.18em;padding:16px;min-width:44px;min-height:44px}
+dialog .x{top:8px;right:8px}
+dialog .prev{left:4px;top:50%;transform:translateY(-50%);font-size:28px}
+dialog .next{right:4px;top:50%;transform:translateY(-50%);font-size:28px}
+dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}
+  .reveal{opacity:1;transform:none}
+  .shine{color:var(--ink);background:none}
+  .ico .d{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">NICK<small>TATTOO STUDIO</small></a>
+  <div class="nav-r">
+    <ul class="mono">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#flashes">Flashes</a></li>
+      <li><a href="#freehand">Freehand</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button data-set="zh">中</button><button data-set="en">EN</button></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Back piece: peonies and calligraphy"></div>
+  <div class="hero-lit" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <svg class="enso" viewBox="0 0 200 200" aria-hidden="true">
+    <path pathLength="1" stroke-width="9" d="M150 46c-22-22-62-26-90-6-30 22-36 64-14 94 22 30 66 38 96 16 26-19 32-54 18-82-6-12-14-20-22-26"/>
+  </svg>
+  <div class="hero-inner">
+    <p class="mono kicker">Fine line · Floral · Brushwork</p>
+    <h1 class="display">Nick Tattoo<br>Studio</h1>
+    <p class="sub"><span lang="zh-Hant">從身體的線條開始，慢慢變成屬於你的樣子。</span><span lang="en">It starts with the lines of your body, and slowly becomes yours.</span></p>
+    <a class="btn" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">私訊預約</span><span lang="en">Book via DM</span></a>
+  </div>
+  <span class="scroll-cue mono">Scroll</span>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <p class="mono kicker">Selected work</p>
+        <h2 class="display h2 shine" style="margin:0">Work</h2>
+      </div>
+      <a class="mono" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener"><span lang="zh-Hant">更多作品</span><span lang="en">More work</span> · Instagram @nick.ink_ →</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="flashes" style="background:var(--bg-2)">
+  <div class="wrap flash">
+    <div>
+      <p class="mono kicker">Ready-made designs</p>
+      <h2 class="display h2 shine">Available Flashes</h2>
+      <div class="lead">
+        <p lang="zh-Hant">Nick 會不定期畫好一批現成設計（Flash），在 Instagram 發佈。看到喜歡的，私訊「認領」就可以。</p>
+        <p lang="en">Every so often Nick draws a set of ready-made designs and posts them on Instagram. See one you love? DM to claim it.</p>
+      </div>
+      <p style="margin-top:32px"><a class="btn" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener"><span lang="zh-Hant">看最新 Flash</span><span lang="en">See current flashes</span></a></p>
+    </div>
+    <div class="flash-card reveal">
+      <img src="assets/work/orchid-forearm.jpg" alt="Flash layout preview" loading="lazy">
+      <span class="stamp">AVAILABLE<br>FLASHES</span>
+      <span class="demo mono"><span lang="zh-Hant">版面示意 · 圖稿待補</span><span lang="en">Sample layout · designs coming soon</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="freehand">
+  <div class="wrap">
+    <p class="mono kicker">How it starts</p>
+    <h2 class="display h2 shine">Freehand</h2>
+    <div class="lead">
+      <p lang="zh-Hant">以前習慣先在 iPad 上把設計做好。開始 Freehand 之後，可以直接看著身體的線條去調整設計，讓圖案更貼合身體的 flow，也可以現場根據位置改變比例和細節。</p>
+      <p lang="zh-Hant">沒有「重新調整」的按鈕，畫上去的每一筆都需要更確定。越來越喜歡這種直接在皮膚上找答案的過程。</p>
+      <p lang="en">Nick used to finish every design on the iPad first. Freehand means drawing while looking at the body itself, so the design follows its flow and the proportion and detail can change on the spot.</p>
+      <p lang="en">There's no undo button, so every stroke has to be certain. Finding the answer directly on the skin is the part he has come to love.</p>
+    </div>
+
+    <div class="track" id="track" aria-label="Freehand: read the body, sketch on skin, adjust the flow, ink">
+      <div class="fill"></div><div class="dot"></div>
+      <div class="step">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M4 20c5-8 11-12 16-12s11 4 16 12c-5 8-11 12-16 12S9 28 4 20z"/><path class="d" pathLength="1" d="M8 36c6-3 10-3 13-1s8 2 12-1"/><g class="loop l-look"><circle class="d" pathLength="1" cx="20" cy="20" r="5"/><circle class="fillr" cx="20" cy="20" r="1.6"/></g></svg>
+        <b>01</b><span><span lang="zh-Hant">觀察身體線條與肌肉走向</span><span lang="en">Read the body's lines and muscles</span></span></div>
+      <div class="step">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M27 5l8 8-15 15-9 2 2-9z"/><path class="d" pathLength="1" d="M24 8l8 8"/><path class="loop l-sketch acc" pathLength="1" d="M3 36c4-4 7 2 11-1s6-4 10-1"/></svg>
+        <b>02</b><span><span lang="zh-Hant">直接在皮膚上起稿</span><span lang="en">Sketch straight onto the skin</span></span></div>
+      <div class="step">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M5 32C10 14 22 26 35 8"/><path class="d" pathLength="1" d="M5 32l9-12"/><g class="loop l-handle"><path d="M23 22l7-9" stroke-dasharray="2 2"/><circle class="fillr" cx="30" cy="13" r="2"/></g><circle cx="5" cy="32" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <b>03</b><span><span lang="zh-Hant">現場調整比例與 flow</span><span lang="en">Adjust proportion and flow</span></span></div>
+      <div class="step">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M14 3h12v14H14z"/><path class="d" pathLength="1" d="M17 17v5h6v-5M20 22v6"/><path class="d" pathLength="1" d="M10 9h4M26 9h4"/><path class="loop l-drip fillr" d="M20 29c-1.6 2.4-2.4 3.6-2.4 4.6a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.2-2.4-4.6z"/></svg>
+        <b>04</b><span><span lang="zh-Hant">上墨完成</span><span lang="en">Ink it</span></span></div>
+    </div>
+
+    <div class="pairs">
+      <div class="pair reveal">
+        <figure><img src="assets/work/freehand-sketch-leg.jpg" alt="Freehand red-line sketch on a leg" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">起稿</span><span lang="en">Sketch</span></figcaption></figure>
+        <figure><img src="assets/work/peony-leg.jpg" alt="Finished peonies on a leg" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">完成</span><span lang="en">Finished</span></figcaption></figure>
+      </div>
+      <div class="pair reveal">
+        <figure><img src="assets/work/freehand-sketch-shoulder.jpg" alt="Freehand brush sketch on a shoulder" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">起稿</span><span lang="en">Sketch</span></figcaption></figure>
+        <figure><img src="assets/work/enso-shoulder.jpg" alt="Finished brushwork ensō on a shoulder" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">完成</span><span lang="en">Finished</span></figcaption></figure>
+      </div>
+    </div>
+    <p class="mono note"><span lang="zh-Hant">起稿與完成作品示意。照片：Nick，2026。</span><span lang="en">Sketch and finished pieces. Photos by Nick, 2026.</span></p>
+  </div>
+</section>
+
+<section id="brushwork">
+  <div class="wrap brush">
+    <div>
+      <p class="mono kicker">The brushwork effect</p>
+      <h2 class="display h2 shine">Brushwork</h2>
+      <div class="lead">
+        <p lang="zh-Hant">在設計的時候，很喜歡研究不同筆觸畫在皮膚上會呈現什麼樣的效果。刻意保留一些手繪的感覺，讓線條有一點自然的變化，不會每一筆都看起來太死板。</p>
+        <p lang="zh-Hant">對我來說，這些筆觸也是設計的一部分。</p>
+        <p lang="en">Nick studies how different strokes read on skin, and keeps a hand-drawn feel on purpose so the lines vary naturally instead of looking stiff.</p>
+        <p lang="en">To him, the brushstroke is part of the design.</p>
+      </div>
+      <ul class="factors reveal" aria-label="Four things that shape a stroke: pressure, speed, ink load, the lift">
+        <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M5 30c8 0 10-8 15-8s8 6 15 6"/><path class="d" pathLength="1" d="M5 30c8 2 12-4 15-4s10 6 15 2" opacity=".5"/><g class="loop l-press"><path d="M20 4v10M16 10l4 4 4-4"/></g></svg><span lang="zh-Hant">筆的力度</span><span lang="en">How hard the stroke presses</span><span class="mono">Pressure</span></li>
+        <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M14 26c6-10 14-12 22-12"/><path class="loop l-dash" d="M4 14h8"/><path class="loop l-dash" d="M2 20h10"/><path class="loop l-dash" d="M4 26h7"/></svg><span lang="zh-Hant">速度</span><span lang="en">How fast it moves</span><span class="mono">Speed</span></li>
+        <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M20 4C13 14 10 19 10 24a10 10 0 0 0 20 0c0-5-3-10-10-20z"/><clipPath id="dropclip"><path d="M20 4C13 14 10 19 10 24a10 10 0 0 0 20 0c0-5-3-10-10-20z"/></clipPath><rect class="loop l-level fillr" x="8" y="18" width="24" height="18" clip-path="url(#dropclip)" opacity=".85"/></svg><span lang="zh-Hant">墨量</span><span lang="en">How much ink it carries</span><span class="mono">Ink load</span></li>
+        <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M4 28c10-2 16-6 20-12"/><path class="loop l-lift acc" pathLength="1" d="M24 16c3-4 6-7 12-10"/><circle cx="4" cy="28" r="1.6" fill="currentColor" stroke="none"/></svg><span lang="zh-Hant">線條收尾的方式</span><span lang="en">How the line ends</span><span class="mono">The lift</span></li>
+      </ul>
+    </div>
+    <div class="stack reveal">
+      <img src="assets/work/brush-arm.jpg" alt="Abstract brushwork tattoo on an arm" loading="lazy">
+      <img src="assets/work/tulip-arm.jpg" alt="Ink-wash tulip tattoo on an arm" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--bg-2)">
+  <div class="wrap about">
+    <figure class="reveal">
+      <img src="assets/work/orchid-arm-1.jpg" alt="Ink-wash orchid tattoo on an arm" loading="lazy">
+      <figcaption class="mono">Orchid · Freehand brushwork</figcaption>
+    </figure>
+    <div>
+      <p class="mono kicker">Exclusive interview</p>
+      <h2 class="display h2 shine">About Nick</h2>
+      <div class="lead">
+        <p lang="zh-Hant">我是 Nick，一名紋身師，主要創作細線、花卉與 Brushwork 的作品。</p>
+        <p lang="zh-Hant">比起單純把圖案放在皮膚上，我更在意作品和身體之間的配合。從線條、比例到位置，都會根據每個人的身形和想法去調整。</p>
+        <p lang="zh-Hant">我喜歡簡單、乾淨，同時保留一點自然感的設計，讓每一個紋身都能和身體融入在一起。</p>
+        <p lang="en">I'm Nick, a tattoo artist working in fine line, floral and brushwork.</p>
+        <p lang="en">More than placing a design on skin, I care about how a piece fits the body. Line, proportion and placement are shaped around each person's build and ideas.</p>
+        <p lang="en">I like designs that are simple and clean, with a little nature left in them, so every tattoo becomes part of the body.</p>
+      </div>
+      <div class="tags mono"><span>Fine line</span><span>Floral</span><span>Brushwork</span><span>Freehand</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <p class="mono kicker">Book a session</p>
+    <h2 class="display h2 shine">Make an appointment</h2>
+    <p class="lead"><span lang="zh-Hant">預約請在 Instagram 私訊，訊息裡寫上這幾項，會比較快回覆你：</span><span lang="en">Book by Instagram DM. Including these helps Nick reply faster:</span></p>
+    <ol class="checklist" id="checklist">
+      <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M14 26a9 9 0 1 1 12 0v4H14z"/><path class="d" pathLength="1" d="M15 34h10"/><path class="loop l-twinkle acc" d="M33 6v6M30 9h6"/></svg><span><span lang="zh-Hant">你的想法或主題</span><span lang="en">Your idea or theme</span></span><i>✓</i></li>
+      <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M12 4c-2 8-2 16 2 22s4 10 2 12M26 4c2 8 0 14-2 20s-2 10 2 14"/><circle class="fillr" cx="19" cy="18" r="2"/><circle class="loop l-ping acc" cx="19" cy="18" r="2"/></svg><span><span lang="zh-Hant">想紋的位置</span><span lang="en">Placement on the body</span></span><i>✓</i></li>
+      <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M3 16h34v10H3z"/><path class="d" pathLength="1" d="M8 16v4M13 16v6M18 16v4M23 16v6M28 16v4M33 16v6"/><path class="loop l-slide fillr" d="M8 30l3-4 3 4z"/></svg><span><span lang="zh-Hant">大概尺寸</span><span lang="en">Rough size</span></span><i>✓</i></li>
+      <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M5 8h30v24H5z"/><path class="d" pathLength="1" d="M5 28l9-9 7 7 4-4 10 10"/><circle class="loop l-glint fillr" cx="27" cy="15" r="3"/></svg><span><span lang="zh-Hant">參考圖（有的話）</span><span lang="en">Reference images, if any</span></span><i>✓</i></li>
+    </ol>
+    <a class="btn" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">Instagram 私訊 @nick.ink_</span><span lang="en">DM @nick.ink_ on Instagram</span></a>
+    <p class="loc"><b>Pandan Perdana, Kuala Lumpur</b><span lang="zh-Hant">私人工作室 · 預約確認後提供詳細地址</span><span lang="en">Private home studio · full address sent after booking</span></p>
+  </div>
+</section>
+
+<footer class="mono">
+  <span>© <span id="yr">2026</span> Nick Tattoo Studio · Kuala Lumpur</span>
+  <a href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener">Instagram @nick.ink_</a>
+</footer>
+
+<dialog id="lb" aria-label="Work">
+  <div class="lb"><img id="lbImg" alt=""></div>
+  <button class="x" id="lbClose">Close ✕</button>
+  <button class="prev" id="lbPrev" aria-label="Previous">‹</button>
+  <button class="next" id="lbNext" aria-label="Next">›</button>
+  <span class="count mono" id="lbCount"></span>
+</dialog>
+
+<script>
+// language: remembers the choice, otherwise follows the browser
+const root=document.documentElement;
+function setLang(l){root.dataset.lang=l;root.lang=l==='zh'?'zh-Hant':'en';try{localStorage.setItem('lang',l)}catch(e){}}
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved||(/^zh/i.test(navigator.language)?'zh':'en'));
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const WORK=[
+  ['peony-back','Peony · Back'],
+  ['orchid-arm-2','Orchid · Arm'],
+  ['enso-shoulder','Ensō · Shoulder'],
+  ['peony-leg','Peony · Leg'],
+  ['brush-arm','Brushwork · Arm'],
+  ['orchid-forearm','Orchid · Forearm'],
+  ['tulip-arm','Tulip · Arm'],
+  ['leaf-arm','Leaves · Arm'],
+];
+const grid=document.getElementById('grid');
+WORK.forEach(([f,cap],i)=>{
+  const b=document.createElement('button');
+  b.className='tile reveal';b.style.transitionDelay=(i%4)*90+'ms';
+  b.setAttribute('aria-label','Enlarge: '+cap);
+  b.innerHTML=`<img src="assets/work/${f}.jpg" alt="${cap} tattoo" loading="lazy"><span class="cap mono">${cap}</span>`;
+  b.onclick=()=>openLb(i);
+  // glare follows the pointer
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)/r.width*100+'%');b.style.setProperty('--gy',(e.clientY-r.top)/r.height*100+'%')});
+  grid.appendChild(b);
+});
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
+let cur=0;
+function show(i){cur=(i+WORK.length)%WORK.length;lbImg.src=`assets/work/${WORK[cur][0]}.jpg`;lbImg.alt=WORK[cur][1]+' tattoo';lbCount.textContent=`${WORK[cur][1]} · ${cur+1} / ${WORK.length}`}
+function openLb(i){show(i);lb.showModal()}
+document.getElementById('lbClose').onclick=()=>lb.close();
+document.getElementById('lbPrev').onclick=()=>show(cur-1);
+document.getElementById('lbNext').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target.classList.contains('lb'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal,.shine').forEach(el=>io.observe(el));
+
+// hero: a soft pool of light follows the pointer; with no pointer it wanders slowly by itself
+(()=>{
+  if(reduce)return;
+  const hero=document.getElementById('top');let tx=.62,ty=.42,x=tx,y=ty,user=false,vis=true,t0=performance.now();
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;user=true});
+  hero.addEventListener('pointerleave',()=>{user=false});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(tick)}).observe(hero);
+  function tick(now){
+    if(!vis)return;
+    if(!user){const s=(now-t0)/1000;tx=.5+.22*Math.sin(s*.23);ty=.42+.14*Math.sin(s*.31+1)}
+    x+=(tx-x)*.06;y+=(ty-y)*.06;
+    hero.style.setProperty('--x',(x*100).toFixed(2)+'%');hero.style.setProperty('--y',(y*100).toFixed(2)+'%');
+    requestAnimationFrame(tick);
+  }
+})();
+
+function replay(el,on,off,th=.5){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on():off()),{threshold:th}).observe(el)}
+const track=document.getElementById('track'),steps=[...track.querySelectorAll('.step')];let timers=[];
+replay(track,()=>{track.classList.add('go');steps.forEach((s,i)=>timers.push(setTimeout(()=>s.classList.add('on'),reduce?0:i*1066)))},
+  ()=>{timers.forEach(clearTimeout);timers=[];track.classList.remove('go');steps.forEach(s=>s.classList.remove('on'))},.4);
+const items=[...document.querySelectorAll('#checklist li')];
+replay(document.getElementById('checklist'),()=>items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),reduce?0:i*350)),()=>items.forEach(li=>li.classList.remove('in')));
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
