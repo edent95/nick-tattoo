@@ -1,32 +1,118 @@
 {
-  "notice": { "on": false, "zh": "", "en": "", "until": "" },
+  "notice": {
+    "on": false,
+    "zh": "",
+    "en": "",
+    "until": ""
+  },
   "flashes": [
-    { "id": "sheet-01", "src": "/assets/flash/sheet-01.jpg", "status": "available" },
-    { "id": "sheet-02", "src": "/assets/flash/sheet-02.jpg", "status": "available" },
-    { "id": "sheet-03", "src": "/assets/flash/sheet-03.jpg", "status": "available" },
-    { "id": "sheet-04", "src": "/assets/flash/sheet-04.jpg", "status": "available" },
-    { "id": "sheet-05", "src": "/assets/flash/sheet-05.jpg", "status": "available" },
-    { "id": "sheet-06", "src": "/assets/flash/sheet-06.jpg", "status": "available" },
-    { "id": "sheet-07", "src": "/assets/flash/sheet-07.jpg", "status": "available" },
-    { "id": "sheet-08", "src": "/assets/flash/sheet-08.jpg", "status": "available" }
+    {
+      "id": "sheet-01",
+      "src": "/assets/flash/sheet-01.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-02",
+      "src": "/assets/flash/sheet-02.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-03",
+      "src": "/assets/flash/sheet-03.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-04",
+      "src": "/assets/flash/sheet-04.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-05",
+      "src": "/assets/flash/sheet-05.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-06",
+      "src": "/assets/flash/sheet-06.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-07",
+      "src": "/assets/flash/sheet-07.jpg",
+      "status": "available"
+    },
+    {
+      "id": "sheet-08",
+      "src": "/assets/flash/sheet-08.jpg",
+      "status": "available"
+    }
   ],
   "work": [
-    { "id": "peony-back", "src": "/assets/work/peony-back.jpg", "title": "Peony · Back", "hidden": false },
-    { "id": "orchid-arm-2", "src": "/assets/work/orchid-arm-2.jpg", "title": "Orchid · Arm", "hidden": false },
-    { "id": "enso-shoulder", "src": "/assets/work/enso-shoulder.jpg", "title": "Ensō · Shoulder", "hidden": false },
-    { "id": "peony-leg", "src": "/assets/work/peony-leg.jpg", "title": "Peony · Leg", "hidden": false },
-    { "id": "brush-arm", "src": "/assets/work/brush-arm.jpg", "title": "Brushwork · Arm", "hidden": false },
-    { "id": "orchid-forearm", "src": "/assets/work/orchid-forearm.jpg", "title": "Orchid · Forearm", "hidden": false },
-    { "id": "tulip-arm", "src": "/assets/work/tulip-arm.jpg", "title": "Tulip · Arm", "hidden": false },
-    { "id": "leaf-arm", "src": "/assets/work/leaf-arm.jpg", "title": "Leaves · Arm", "hidden": false }
+    {
+      "id": "peony-back",
+      "src": "/assets/work/peony-back.jpg",
+      "title": "Peony · Back",
+      "hidden": false
+    },
+    {
+      "id": "orchid-arm-2",
+      "src": "/assets/work/orchid-arm-2.jpg",
+      "title": "Orchid · Arm",
+      "hidden": false
+    },
+    {
+      "id": "enso-shoulder",
+      "src": "/assets/work/enso-shoulder.jpg",
+      "title": "Ensō · Shoulder",
+      "hidden": false
+    },
+    {
+      "id": "peony-leg",
+      "src": "/assets/work/peony-leg.jpg",
+      "title": "Peony · Leg",
+      "hidden": false
+    },
+    {
+      "id": "brush-arm",
+      "src": "/assets/work/brush-arm.jpg",
+      "title": "Brushwork · Arm",
+      "hidden": false
+    },
+    {
+      "id": "orchid-forearm",
+      "src": "/assets/work/orchid-forearm.jpg",
+      "title": "Orchid · Forearm",
+      "hidden": false
+    },
+    {
+      "id": "tulip-arm",
+      "src": "/assets/work/tulip-arm.jpg",
+      "title": "Tulip · Arm",
+      "hidden": false
+    },
+    {
+      "id": "leaf-arm",
+      "src": "/assets/work/leaf-arm.jpg",
+      "title": "Leaves · Arm",
+      "hidden": false
+    }
   ],
   "text": {
-    "hero": { "zh": "從身體的線條開始，慢慢變成屬於你的樣子。", "en": "It starts with the lines of your body, and slowly becomes yours." },
+    "hero": {
+      "zh": "從身體的線條開始，慢慢變成屬於你的樣子。",
+      "en": "It starts with the lines of your body, and slowly becomes yours."
+    },
     "about": {
       "zh": "我是 Nick，一名紋身師，主要創作細線、花卉與 Brushwork 的作品。\n\n比起單純把圖案放在皮膚上，我更在意作品和身體之間的配合。從線條、比例到位置，都會根據每個人的身形和想法去調整。\n\n我喜歡簡單、乾淨，同時保留一點自然感的設計，讓每一個紋身都能和身體融入在一起。",
       "en": "I'm Nick, a tattoo artist working in fine line, floral and brushwork.\n\nMore than placing a design on skin, I care about how a piece fits the body. Line, proportion and placement are shaped around each person's build and ideas.\n\nI like designs that are simple and clean, with a little nature left in them, so every tattoo becomes part of the body."
     },
-    "book": { "zh": "預約請在 Instagram 私訊，訊息裡寫上這幾項，會比較快回覆你：", "en": "Book by Instagram DM. Including these helps Nick reply faster:" },
-    "place": { "zh": "私人工作室 · 預約確認後提供詳細地址", "en": "Private home studio · full address sent after booking" }
+    "book": {
+      "zh": "預約請在 Instagram 私訊，訊息裡寫上這幾項，會比較快回覆你：",
+      "en": "Book by Instagram DM. Including these helps Nick reply faster:"
+    },
+    "place": {
+      "zh": "私人工作室 · 預約確認後提供詳細地址",
+      "en": "Private home studio · full address sent after booking"
+    }
   }
 }
