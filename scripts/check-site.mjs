@@ -38,5 +38,11 @@ if (zh !== en) problems.push(`中文块 ${zh} 个、英文块 ${en} 个,不成�
 // 5. 域名绑定
 if (fs.readFileSync('CNAME', 'utf8').trim() !== 'nick.tattoo') problems.push('CNAME 不是 nick.tattoo')
 
+// 6. 工作文件不发布到 nick.tattoo:_config.yml 的 exclude 必须列着它们(2026-12-07 这份文件被写空过,日志上了线)
+const cfg = fs.readFileSync('_config.yml', 'utf8')
+for (const f of ['log.md', 'logs', 'AGENTS.md', 'scripts', 'package.json']) {
+  if (!new RegExp(`^\\s+- ${f.replace('.', '\\.')}\\s*$`, 'm').test(cfg)) problems.push(`_config.yml 的 exclude 里没有 ${f},它会被发布到 nick.tattoo`)
+}
+
 if (problems.length) { console.error(problems.map((p) => `✗ ${p}`).join('\n')); process.exit(1) }
 console.log(`✓ ${refs.size} 个本地引用、作品图、Flash 图稿、双语成对、CNAME 都对`)
