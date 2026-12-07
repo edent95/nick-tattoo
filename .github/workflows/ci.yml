@@ -1,6 +1,8 @@
 name: check
 on:
+  # ready_for_review:草稿 PR 轉正式時也要跑,否則面板等不到檢查、不會自動合併
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 permissions:
