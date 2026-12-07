@@ -1,8 +1,8 @@
 {
   "notice": {
-    "on": false,
-    "zh": "",
-    "en": "",
+    "on": true,
+    "zh": "現在開放預約，歡迎私訊。",
+    "en": "Bookings are now open, please DM for inquiries.",
     "until": ""
   },
   "flashes": [
@@ -114,5 +114,11 @@
       "zh": "私人工作室 · 預約確認後提供詳細地址",
       "en": "Private home studio · full address sent after booking"
     }
+  },
+  "contact": {
+    "whatsapp": "",
+    "email": "",
+    "instagram": "nick.ink_",
+    "area": "Pandan Perdana, Kuala Lumpur"
   }
 }
