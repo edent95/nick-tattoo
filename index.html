@@ -213,11 +213,6 @@ section{padding:clamp(72px,12vw,140px) clamp(16px,4vw,40px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .pair figure{position:relative;overflow:hidden}
 .pair img{aspect-ratio:3/4;object-fit:cover;width:100%}
-/* each photo blooms in like ink: the sketch first, the finished piece after it */
-.pair figure{container-type:inline-size;background:var(--bg-2);--oy:62cqw}
-.pair img{transition:--s 3s cubic-bezier(.5,.05,.35,1) .2s}
-.pair figure:last-child img{transition-delay:1s}
-.pair.in img{--s:470cqw}
 .pair figcaption{position:absolute;left:8px;top:8px;background:rgba(14,14,14,.75);padding:3px 8px;z-index:1}
 .pair figure:first-child figcaption{color:#ff8a7e}
 .note{margin-top:14px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:none}
@@ -365,12 +360,12 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
 
     <div class="pairs">
       <div class="pair reveal">
-        <figure><img class="ink" src="assets/work/freehand-sketch-leg.jpg" alt="Freehand red-line sketch on a leg" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">起稿</span><span lang="en">Sketch</span></figcaption></figure>
-        <figure><img class="ink" src="assets/work/peony-leg.jpg" alt="Finished peonies on a leg" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">完成</span><span lang="en">Finished</span></figcaption></figure>
+        <figure><img src="assets/work/freehand-sketch-leg.jpg" alt="Freehand red-line sketch on a leg" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">起稿</span><span lang="en">Sketch</span></figcaption></figure>
+        <figure><img src="assets/work/peony-leg.jpg" alt="Finished peonies on a leg" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">完成</span><span lang="en">Finished</span></figcaption></figure>
       </div>
       <div class="pair reveal">
-        <figure><img class="ink" src="assets/work/freehand-sketch-shoulder.jpg" alt="Freehand brush sketch on a shoulder" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">起稿</span><span lang="en">Sketch</span></figcaption></figure>
-        <figure><img class="ink" src="assets/work/enso-shoulder.jpg" alt="Finished brushwork ensō on a shoulder" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">完成</span><span lang="en">Finished</span></figcaption></figure>
+        <figure><img src="assets/work/freehand-sketch-shoulder.jpg" alt="Freehand brush sketch on a shoulder" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">起稿</span><span lang="en">Sketch</span></figcaption></figure>
+        <figure><img src="assets/work/enso-shoulder.jpg" alt="Finished brushwork ensō on a shoulder" loading="lazy"><figcaption class="mono"><span lang="zh-Hant">完成</span><span lang="en">Finished</span></figcaption></figure>
       </div>
     </div>
     <p class="mono note"><span lang="zh-Hant">起稿與完成作品示意。照片：Nick，2026。</span><span lang="en">Sketch and finished pieces. Photos by Nick, 2026.</span></p>
