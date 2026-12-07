@@ -1,0 +1,10 @@
+{
+  "name": "nick-tattoo",
+  "private": true,
+  "description": "Static site for Nick Tattoo Studio. No build step; these scripts only maintain the change log.",
+  "scripts": {
+    "log:append": "node scripts/append-log.mjs",
+    "log:check": "node scripts/append-log.mjs --check",
+    "log:home": "node scripts/build-home.mjs"
+  }
+}
