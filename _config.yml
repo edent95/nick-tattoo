@@ -10,3 +10,4 @@ exclude:
   - package.json
   - home.html
   - .worktree-preview.json
+  - edit-worker

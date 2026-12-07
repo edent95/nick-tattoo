@@ -36,10 +36,26 @@ node /Users/MacBookPro/Developer/Project/personal-dashboard/scripts/wt.mjs previ
 
 ## 3. 硬约束:违反不会报错,只会静默出错
 
+- **作品、Flash 图稿、四段文字、公告都在根目录 `content.json`**,`index.html` 载入后读它来画(标记里的文字只是读不到时的备用)。改作品 / 图稿 / 这几段文字**改 content.json,不要改 index.html**。
+- **Nick 的后台 `/edit` 会直接提交到 main**(Worker 用 GitHub 通行证写 `content.json` 和 `assets/uploads/`,不走 PR)。所以本地分支开工前先 `git fetch`;改 `content.json` 的格式时,下面四处必须一起改,否则后台发布会被拒或网站读不到:
+  `edit-worker/src/index.js` 的 `checkContent`(后台的防线,只留认得的栏位)、`scripts/check-site.mjs`(PR 检查)、`index.html` 的 `renderWork / renderFlashes / renderText / renderNotice`、`edit/app.js`(后台界面)。
 - **两种语言都写在标记里**:`<p lang="zh-Hant">` 与 `<p lang="en">` 成对出现,切换只是隐藏其中一种。只写一种,另一种语言下那里就是空的。
 - **大改版之前先备份**:把 `index.html` 复制成 `index.vN-<名字>.html`(已 gitignore)。用户常会要求退回旧版。
-- **作品图与 Flash 图稿走同一个放大层**(`openLb(i, 集合, alt 后缀)`):加新的图集要传自己的集合,否则放大出来的是作品图。
-- **Flash 图稿**:文件在 `assets/flash/sheet-NN.jpg`(904×1280),张数写在 `index.html` 的 `FLASH` 数组长度与「8 sheets」文字两处,增减要一起改。
+
+## 3.1 后台 /edit(给 Nick)
+
+```
+nick.tattoo/edit(edit/,手机优先)──▶ Worker nick-edit(edit-worker/,Cloudflare)──▶ GitHub main ──▶ Pages 上线
+                                      ├─ 登录:KV 存 PBKDF2 哈希,会话 60 天,错 8 次锁 15 分钟
+                                      ├─ 翻译:Workers AI(不用 key),每天 ≤100 次
+                                      └─ 发布:content.json + 新照片一次提交,作者 = 后台用户
+```
+
+- 网址加 `?demo` = 示意版(`edit/api-demo.js`),什么都不发出去。
+- **开账号 / 重设密码**:`node edit-worker/invite.mjs <账号> "<名字>" [admin|editor]` 打印一次性链接(7 天),对方自己设密码。agent 不替人设、不经手密码。
+- **Worker 不在 CI 里**:改了 `edit-worker/` 要手动 `cd edit-worker && npx -y wrangler@4 deploy`。
+- 密钥(`npx -y wrangler@4 secret put <名字>`,值不进仓库、不进对话):`GITHUB_TOKEN` = 细粒度通行证 `nick-edit`(只有 edent95/nick-tattoo 的 Contents 读写 + Actions 只读,不过期)、`SESSION_SECRET` = 随机值。
+- 新照片存 `assets/uploads/{flash,work}/<id>.jpg`(Worker 的 `UPLOAD` 正则只准写这里)。
 
 ## 4. 改完怎么自证
 

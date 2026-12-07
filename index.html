@@ -39,7 +39,7 @@ html[data-lang="zh"] [lang="en"]:not(html){display:none}
 html[data-lang="en"] [lang="zh-Hant"]:not(html){display:none}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);transition:background .3s}
+.nav{position:fixed;inset:var(--nh,0px) 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);transition:background .3s}
 .nav.solid{background:rgba(14,14,14,.92);backdrop-filter:blur(6px)}
 .brand{font-family:var(--display);font-weight:400;letter-spacing:.3em;font-size:18px;text-decoration:none}
 .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:var(--muted);margin-top:2px}
@@ -181,6 +181,16 @@ section{padding:clamp(72px,12vw,140px) clamp(16px,4vw,40px)}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet .paper{transition:none}.sheet .paper::after{display:none}}
 @media (hover:none){.sheet .paper::after{display:none}}
 
+/* claimed: still visible, stamped */
+.sheet .stamp{position:absolute;right:8%;bottom:7%;z-index:1;padding:3px 10px;border:2px solid var(--red);color:var(--red);background:rgba(236,234,229,.85);font-family:var(--display);font-size:clamp(11px,1.2vw,14px);letter-spacing:.18em;text-transform:uppercase;transform:rotate(-8deg)}
+.sheet.claimed img{opacity:.55}
+
+/* notice bar (from the admin): above the nav, the nav moves down by its height */
+.notice{position:fixed;inset:0 0 auto;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;background:#000;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-align:center;border-bottom:1px solid var(--line)}
+.notice i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.notice i{animation:none}}
+
 /* process */
 .process{background:var(--bg-2)}
 .track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:48px 0 56px}
@@ -268,6 +278,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
 </head>
 <body>
 
+<div class="notice" id="notice" role="status" hidden><i aria-hidden="true"></i><span lang="zh-Hant"></span><span lang="en"></span></div>
 <nav class="nav" id="nav">
   <a class="brand" href="#top">NICK<small>TATTOO STUDIO</small></a>
   <div class="nav-r">
@@ -292,7 +303,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
   <div class="hero-inner">
     <p class="mono kicker">Fine line · Floral · Brushwork</p>
     <h1 class="display">Nick Tattoo<br>Studio</h1>
-    <p class="sub"><span lang="zh-Hant">從身體的線條開始，慢慢變成屬於你的樣子。</span><span lang="en">It starts with the lines of your body, and slowly becomes yours.</span></p>
+    <p class="sub" data-text="hero"><span lang="zh-Hant">從身體的線條開始，慢慢變成屬於你的樣子。</span><span lang="en">It starts with the lines of your body, and slowly becomes yours.</span></p>
     <a class="btn" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">私訊預約</span><span lang="en">Book via DM</span></a>
   </div>
   <span class="scroll-cue mono">Scroll</span>
@@ -327,7 +338,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
       </div>
     </div>
     <div class="flash-grid" id="flashGrid"></div>
-    <p class="mono flash-note"><span lang="zh-Hant">點圖放大</span><span lang="en">Tap a sheet to enlarge</span> · 8 sheets</p>
+    <p class="mono flash-note"><span lang="zh-Hant">點圖放大</span><span lang="en">Tap a sheet to enlarge</span><span id="flashCount"></span></p>
   </div>
 </section>
 
@@ -406,7 +417,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
     <div>
       <p class="mono kicker">Exclusive interview</p>
       <h2 class="display h2 shine">About Nick</h2>
-      <div class="lead">
+      <div class="lead" data-text="about" data-paras>
         <p lang="zh-Hant">我是 Nick，一名紋身師，主要創作細線、花卉與 Brushwork 的作品。</p>
         <p lang="zh-Hant">比起單純把圖案放在皮膚上，我更在意作品和身體之間的配合。從線條、比例到位置，都會根據每個人的身形和想法去調整。</p>
         <p lang="zh-Hant">我喜歡簡單、乾淨，同時保留一點自然感的設計，讓每一個紋身都能和身體融入在一起。</p>
@@ -423,7 +434,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
   <div class="wrap">
     <p class="mono kicker">Book a session</p>
     <h2 class="display h2 shine">Make an appointment</h2>
-    <p class="lead"><span lang="zh-Hant">預約請在 Instagram 私訊，訊息裡寫上這幾項，會比較快回覆你：</span><span lang="en">Book by Instagram DM. Including these helps Nick reply faster:</span></p>
+    <p class="lead" data-text="book"><span lang="zh-Hant">預約請在 Instagram 私訊，訊息裡寫上這幾項，會比較快回覆你：</span><span lang="en">Book by Instagram DM. Including these helps Nick reply faster:</span></p>
     <ol class="checklist" id="checklist">
       <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M14 26a9 9 0 1 1 12 0v4H14z"/><path class="d" pathLength="1" d="M15 34h10"/><path class="loop l-twinkle acc" d="M33 6v6M30 9h6"/></svg><span><span lang="zh-Hant">你的想法或主題</span><span lang="en">Your idea or theme</span></span><i>✓</i></li>
       <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M12 4c-2 8-2 16 2 22s4 10 2 12M26 4c2 8 0 14-2 20s-2 10 2 14"/><circle class="fillr" cx="19" cy="18" r="2"/><circle class="loop l-ping acc" cx="19" cy="18" r="2"/></svg><span><span lang="zh-Hant">想紋的位置</span><span lang="en">Placement on the body</span></span><i>✓</i></li>
@@ -431,7 +442,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
       <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M5 8h30v24H5z"/><path class="d" pathLength="1" d="M5 28l9-9 7 7 4-4 10 10"/><circle class="loop l-glint fillr" cx="27" cy="15" r="3"/></svg><span><span lang="zh-Hant">參考圖（有的話）</span><span lang="en">Reference images, if any</span></span><i>✓</i></li>
     </ol>
     <a class="btn" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">Instagram 私訊 @nick.ink_</span><span lang="en">DM @nick.ink_ on Instagram</span></a>
-    <p class="loc"><b>Pandan Perdana, Kuala Lumpur</b><span lang="zh-Hant">私人工作室 · 預約確認後提供詳細地址</span><span lang="en">Private home studio · full address sent after booking</span></p>
+    <p class="loc" data-text="place"><b>Pandan Perdana, Kuala Lumpur</b><span lang="zh-Hant">私人工作室 · 預約確認後提供詳細地址</span><span lang="en">Private home studio · full address sent after booking</span></p>
   </div>
 </section>
 
@@ -458,48 +469,67 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const WORK=[
-  ['peony-back','Peony · Back'],
-  ['orchid-arm-2','Orchid · Arm'],
-  ['enso-shoulder','Ensō · Shoulder'],
-  ['peony-leg','Peony · Leg'],
-  ['brush-arm','Brushwork · Arm'],
-  ['orchid-forearm','Orchid · Forearm'],
-  ['tulip-arm','Tulip · Arm'],
-  ['leaf-arm','Leaves · Arm'],
-];
-const grid=document.getElementById('grid');
-WORK.forEach(([f,cap],i)=>{
-  const b=document.createElement('button');
-  b.className='tile reveal';b.style.transitionDelay=(i%4)*90+'ms';
-  b.setAttribute('aria-label','Enlarge: '+cap);
-  b.innerHTML=`<img src="assets/work/${f}.jpg" alt="${cap} tattoo" loading="lazy"><span class="cap mono">${cap}</span>`;
-  b.onclick=()=>openLb(i);
-  // glare follows the pointer
-  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)/r.width*100+'%');b.style.setProperty('--gy',(e.clientY-r.top)/r.height*100+'%')});
-  grid.appendChild(b);
-});
-
-// flash sheets: same lightbox, its own set
-const FLASH=Array.from({length:8},(_,i)=>{const n=String(i+1).padStart(2,'0');return ['assets/flash/sheet-'+n+'.jpg','Flash sheet '+n]});
-const flashGrid=document.getElementById('flashGrid');
-FLASH.forEach(([src,cap],i)=>{
-  const b=document.createElement('button');
-  b.className='sheet reveal';b.style.transitionDelay=(i%4)*90+'ms';
-  b.setAttribute('aria-label','Enlarge: '+cap);
-  b.innerHTML=`<span class="paper"><img class="ink" src="${src}" alt="${cap}: tattoo designs available to claim" loading="lazy" width="904" height="1280"></span><span class="no mono">No. ${cap.slice(-2)}</span>`;
-  b.onclick=()=>openLb(i,FLASH,'');
-  // ink lands a little off-centre on each sheet; the hover wash starts where the pointer comes in
-  b.style.setProperty('--ox',(30+Math.random()*40).toFixed(1)+'cqw');b.style.setProperty('--oy',(50+Math.random()*40).toFixed(1)+'cqw');b.style.setProperty('--d',(i%4)*.15+'s');
-  b.addEventListener('pointerenter',e=>{const r=b.querySelector('.paper').getBoundingClientRect();b.style.setProperty('--hx',(e.clientX-r.left)/r.width*100+'cqw');b.style.setProperty('--hy',(e.clientY-r.top)/r.width*100+'cqw')});
-  flashGrid.appendChild(b);
-});
-
+// content.json is what the admin (/edit) writes; the text in the markup above is the fallback
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
-const WORK_SET=WORK.map(([f,cap])=>['assets/work/'+f+'.jpg',cap]);
-let cur=0,set=WORK_SET,suffix=' tattoo';
+let cur=0,set=[],suffix='';
 function show(i){cur=(i+set.length)%set.length;lbImg.src=set[cur][0];lbImg.alt=set[cur][1]+suffix;lbCount.textContent=`${set[cur][1]} · ${cur+1} / ${set.length}`}
-function openLb(i,s=WORK_SET,suf=' tattoo'){set=s;suffix=suf;lb.setAttribute('aria-label',s===WORK_SET?'Work':'Available flashes');show(i);lb.showModal()}
+function openLb(i,s,suf,label){set=s;suffix=suf;lb.setAttribute('aria-label',label);show(i);lb.showModal()}
+const later=[]; // elements built after the observer exists
+
+function renderWork(work){
+  const list=work.filter(w=>!w.hidden),items=list.map(w=>[w.src,w.title]);
+  const grid=document.getElementById('grid');grid.innerHTML='';
+  list.forEach((w,i)=>{
+    const b=document.createElement('button');
+    b.className='tile reveal';b.style.transitionDelay=(i%4)*90+'ms';
+    b.setAttribute('aria-label','Enlarge: '+w.title);
+    b.innerHTML=`<img src="${esc(w.src)}" alt="${esc(w.title)} tattoo" loading="lazy"><span class="cap mono">${esc(w.title)}</span>`;
+    b.onclick=()=>openLb(i,items,' tattoo','Work');
+    // glare follows the pointer
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)/r.width*100+'%');b.style.setProperty('--gy',(e.clientY-r.top)/r.height*100+'%')});
+    grid.appendChild(b);later.push(b);
+  });
+}
+function renderFlashes(flashes){
+  const list=flashes.filter(f=>f.status!=='hidden');
+  const items=list.map((f,i)=>[f.src,`Flash No. ${String(i+1).padStart(2,'0')}${f.status==='claimed'?' (claimed)':''}`]);
+  const grid=document.getElementById('flashGrid');grid.innerHTML='';
+  list.forEach((f,i)=>{
+    const no='No. '+String(i+1).padStart(2,'0'),claimed=f.status==='claimed';
+    const b=document.createElement('button');
+    b.className='sheet reveal'+(claimed?' claimed':'');b.style.transitionDelay=(i%4)*90+'ms';
+    b.setAttribute('aria-label',`Enlarge: Flash ${no}${claimed?', already claimed':''}`);
+    b.innerHTML=`<span class="paper"><img class="ink" src="${esc(f.src)}" alt="Flash sheet ${no}: tattoo designs${claimed?', already claimed':' available to claim'}" loading="lazy" width="904" height="1280">${claimed?'<span class="stamp"><span lang="zh-Hant">已認領</span><span lang="en">Claimed</span></span>':''}</span><span class="no mono">${no}</span>`;
+    b.onclick=()=>openLb(i,items,'','Available flashes');
+    // ink lands a little off-centre on each sheet; the hover wash starts where the pointer comes in
+    b.style.setProperty('--ox',(30+Math.random()*40).toFixed(1)+'cqw');b.style.setProperty('--oy',(50+Math.random()*40).toFixed(1)+'cqw');b.style.setProperty('--d',(i%4)*.15+'s');
+    b.addEventListener('pointerenter',e=>{const r=b.querySelector('.paper').getBoundingClientRect();b.style.setProperty('--hx',(e.clientX-r.left)/r.width*100+'cqw');b.style.setProperty('--hy',(e.clientY-r.top)/r.width*100+'cqw')});
+    grid.appendChild(b);later.push(b);
+  });
+  const open=list.filter(f=>f.status==='available').length,taken=list.length-open;
+  document.getElementById('flashCount').innerHTML=` · <span lang="zh-Hant">${open} 張可認領${taken?`，${taken} 張已認領`:''}</span><span lang="en">${open} available${taken?`, ${taken} claimed`:''}</span>`;
+}
+function renderText(text){
+  document.querySelectorAll('[data-text]').forEach(el=>{
+    const t=text[el.dataset.text];if(!t)return;
+    if(el.hasAttribute('data-paras')){
+      el.innerHTML=['zh-Hant','en'].map(l=>t[l==='en'?'en':'zh'].split(/\n{2,}/).map(p=>`<p lang="${l}">${esc(p.trim())}</p>`).join('')).join('');
+    }else el.querySelectorAll(':scope>[lang]').forEach(sp=>{sp.textContent=t[sp.lang==='en'?'en':'zh']});
+  });
+}
+function renderNotice(n){
+  const el=document.getElementById('notice');
+  const on=n&&n.on&&n.zh&&n.en&&!(n.until&&n.until<today);
+  el.hidden=!on;
+  if(on){el.querySelector('[lang="zh-Hant"]').textContent=n.zh;el.querySelector('[lang="en"]').textContent=n.en}
+  const fit=()=>document.documentElement.style.setProperty('--nh',(on?el.offsetHeight:0)+'px');
+  fit();addEventListener('resize',fit);
+}
+const content=fetch('/content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(c=>{
+  renderNotice(c.notice);renderText(c.text);renderWork(c.work);renderFlashes(c.flashes);
+}).catch(e=>console.error('content.json',e));
 document.getElementById('lbClose').onclick=()=>lb.close();
 document.getElementById('lbPrev').onclick=()=>show(cur-1);
 document.getElementById('lbNext').onclick=()=>show(cur+1);
@@ -511,6 +541,7 @@ addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal,.shine').forEach(el=>io.observe(el));
+content.then(()=>later.forEach(el=>io.observe(el)));
 
 // hero: a soft pool of light follows the pointer; with no pointer it wanders slowly by itself
 (()=>{
