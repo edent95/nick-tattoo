@@ -1,0 +1,7 @@
+{
+  "_comment": "scripts/wt.mjs preview 读这份:纯静态站,用 python 自带的 http.server 起在空闲端口。",
+  "url": "http://127.0.0.1:{port}/",
+  "procs": [
+    { "cwd": ".", "argv": ["python3", "-m", "http.server", "{port}", "--bind", "127.0.0.1"] }
+  ]
+}
