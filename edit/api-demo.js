@@ -30,12 +30,14 @@
     },
     me() { try { return JSON.parse(sessionStorage.getItem('nick-me')); } catch { return null; } },
     logout() { sessionStorage.removeItem('nick-me'); },
+    async invite() { await wait(300); return { username: 'nick', name: 'Nick' }; },
+    async acceptInvite(token, password) { return this.login('nick', password); },
 
     async load() {
       if (!content) {
         const saved = sessionStorage.getItem(KEY);
         if (saved) ({ content, recent } = JSON.parse(saved));
-        else content = await (await fetch('content.json', { cache: 'no-store' })).json();
+        else content = await (await fetch('/content.json', { cache: 'no-store' })).json();
         learn(content);
       }
       return structuredClone(content);
@@ -78,7 +80,7 @@
       recent = [{ at: Date.now(), by: this.me()?.name || '', summary }, ...recent].slice(0, 12);
       try { sessionStorage.setItem(KEY, JSON.stringify({ content, recent })); } catch {}
       console.log('[示意] 會提交:', summary, next);
-      return { id: String(Date.now()) };
+      return { id: String(Date.now()), content: structuredClone(content) };
     },
     async status(id) {
       await wait(400);

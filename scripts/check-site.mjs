@@ -9,25 +9,40 @@ const html = fs.readFileSync('index.html', 'utf8')
 const refs = new Set([...html.matchAll(/(?:src|href)="((?!https?:|#|mailto:|tel:|data:)[^"$]+)"/g)].map((m) => m[1]))
 for (const r of refs) if (!fs.existsSync(r)) problems.push(`index.html 引用的 ${r} 不存在`)
 
-// 2. 作品图:WORK 数组里的每个名字都有对应的 jpg
-const work = html.match(/const WORK=\[([\s\S]*?)\];/)
-if (!work) problems.push('找不到 WORK 数组')
-else for (const m of work[1].matchAll(/\['([^']+)'/g)) {
-  if (!fs.existsSync(`assets/work/${m[1]}.jpg`)) problems.push(`作品图 assets/work/${m[1]}.jpg 不存在`)
-}
-
-// 3. Flash 图稿:数组长度、文件、页面上写的张数三处一致
-const flash = html.match(/const FLASH=Array\.from\(\{length:(\d+)\}/)
-if (!flash) problems.push('找不到 FLASH 数组')
-else {
-  const n = Number(flash[1])
-  for (let i = 1; i <= n; i++) {
-    const f = `assets/flash/sheet-${String(i).padStart(2, '0')}.jpg`
-    if (!fs.existsSync(f)) problems.push(`Flash 图稿 ${f} 不存在`)
+// 2. content.json(後台 /edit 寫的那份):格式、圖片都在、中英都有、英文裡沒有中文
+const CJK = /[㐀-鿿]/
+let c
+try { c = JSON.parse(fs.readFileSync('content.json', 'utf8')) } catch (e) { problems.push(`content.json 讀不了:${e.message}`) }
+if (c) {
+  const img = (where, src) => {
+    if (typeof src !== 'string' || !/^\/assets\/[\w./-]+\.(jpe?g|png|webp)$/.test(src)) problems.push(`${where} 的圖片路徑不對:${src}`)
+    else if (!fs.existsSync(src.slice(1))) problems.push(`${where} 的圖片 ${src} 不存在`)
   }
-  const onDisk = fs.readdirSync('assets/flash').filter((f) => /^sheet-\d+\.jpg$/.test(f)).length
-  if (onDisk !== n) problems.push(`assets/flash 里有 ${onDisk} 张图稿,FLASH 数组写的是 ${n}`)
-  if (!html.includes(`${n} sheets`)) problems.push(`页面文字里的张数不是「${n} sheets」`)
+  const ids = new Set()
+  const uniq = (where, id) => { if (typeof id !== 'string' || !id || ids.has(id)) problems.push(`${where} 的 id 重複或空的:${id}`); ids.add(id) }
+  if (!Array.isArray(c.flashes)) problems.push('content.json 沒有 flashes')
+  else c.flashes.forEach((f, i) => {
+    uniq(`flashes[${i}]`, f.id); img(`flashes[${i}]`, f.src)
+    if (!['available', 'claimed', 'hidden'].includes(f.status)) problems.push(`flashes[${i}] 的狀態不對:${f.status}`)
+  })
+  if (!Array.isArray(c.work)) problems.push('content.json 沒有 work')
+  else c.work.forEach((w, i) => {
+    uniq(`work[${i}]`, w.id); img(`work[${i}]`, w.src)
+    if (typeof w.title !== 'string' || !w.title.trim()) problems.push(`work[${i}] 沒有標題`)
+    if (typeof w.hidden !== 'boolean') problems.push(`work[${i}] 的 hidden 不是 true / false`)
+  })
+  for (const k of ['hero', 'about', 'book', 'place']) {
+    const t = c.text?.[k]
+    if (!t?.zh?.trim() || !t?.en?.trim()) problems.push(`text.${k} 中英要都有`)
+    else if (CJK.test(t.en)) problems.push(`text.${k} 的英文裡有中文`)
+  }
+  const n = c.notice
+  if (!n || typeof n.on !== 'boolean') problems.push('notice 格式不對')
+  else {
+    if (n.on && (!n.zh?.trim() || !n.en?.trim())) problems.push('公告開著,但中英文沒寫齊')
+    if (n.en && CJK.test(n.en)) problems.push('公告的英文裡有中文')
+    if (n.until && !/^\d{4}-\d\d-\d\d$/.test(n.until)) problems.push(`公告的撤下日期格式不對:${n.until}`)
+  }
 }
 
 // 4. 两种语言成对:只写一种,另一种语言下那里是空的
@@ -40,9 +55,9 @@ if (fs.readFileSync('CNAME', 'utf8').trim() !== 'nick.tattoo') problems.push('CN
 
 // 6. 工作文件不发布到 nick.tattoo:_config.yml 的 exclude 必须列着它们(2026-12-07 这份文件被写空过,日志上了线)
 const cfg = fs.readFileSync('_config.yml', 'utf8')
-for (const f of ['log.md', 'logs', 'AGENTS.md', 'scripts', 'package.json']) {
+for (const f of ['log.md', 'logs', 'AGENTS.md', 'scripts', 'package.json', 'edit-worker']) {
   if (!new RegExp(`^\\s+- ${f.replace('.', '\\.')}\\s*$`, 'm').test(cfg)) problems.push(`_config.yml 的 exclude 里没有 ${f},它会被发布到 nick.tattoo`)
 }
 
 if (problems.length) { console.error(problems.map((p) => `✗ ${p}`).join('\n')); process.exit(1) }
-console.log(`✓ ${refs.size} 个本地引用、作品图、Flash 图稿、双语成对、CNAME 都对`)
+console.log(`✓ ${refs.size} 个本地引用、content.json(Flash ${c.flashes.length} 张、作品 ${c.work.length} 张、文字、公告)、双语成对、CNAME 都对`)

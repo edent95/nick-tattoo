@@ -1,0 +1,12 @@
+// Nick Tattoo 後台 /edit 的服務端。部署:cd edit-worker && npx -y wrangler@4 deploy(見 AGENTS.md「後台」)
+// 密鑰用 wrangler secret put 設:GITHUB_TOKEN、SESSION_SECRET;翻譯用 Workers AI(不用 key)。不要寫進這裡,倉庫是公開的。
+{
+  "name": "nick-edit",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "kv_namespaces": [{ "binding": "KV", "id": "9cad381af22d413b8e783fc1f2a92cf4" }],
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

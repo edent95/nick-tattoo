@@ -16,6 +16,8 @@
   let F = {};         // 這一頁的流程狀態(哪一步、選了哪張…);換頁才清空
   let leaving = false;
   const uploads = new Map(); // 預覽網址 → 壓縮後的照片
+  const localSrc = new Map(); // 剛發布的正式路徑 → 手機裡的預覽網址(網站更新完之前用)
+  const pic = (src) => esc(localSrc.get(src) || src);
 
   const BADGE = { available: '可認領', claimed: '已認領', hidden: '已下架' };
   const HINT = {
@@ -106,6 +108,17 @@
       <button class="btn" type="submit">登入</button></form>`;
   }
 
+  function inviteScreen() {
+    if (F.err) return `<div class="login"><p class="brand">NICK TATTOO</p><h2>連結不能用了</h2><p class="lead">${esc(F.err)}</p><a class="btn" href="#/">去登入</a></div>`;
+    if (!F.invite) return '<p class="loading">載入中…</p>';
+    return `<form class="login" data-form="invite">
+      <p class="brand">NICK TATTOO</p><h2>${esc(F.invite.name)}，設定密碼</h2>
+      <p class="lead">你的帳號是 <b>${esc(F.invite.username)}</b>。設好密碼就直接進去，以後用帳號和這個密碼登入。</p>
+      <div class="field"><label for="p">新密碼 <span class="opt">（至少 8 個字）</span></label><input class="input" id="p" name="p" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="p2">再打一次</label><input class="input" id="p2" name="p2" type="password" autocomplete="new-password" required></div>
+      <button class="btn" type="submit">設定並進入</button></form>`;
+  }
+
   // ---------- 首頁 ----------
   function home() {
     const f = saved.flashes;
@@ -141,7 +154,7 @@
       <p class="lead">點一張圖：標「已認領」、下架或調順序。</p>
       <label class="add">＋ 上傳新圖稿<input type="file" accept="image/*" multiple data-add="flash" hidden></label>
       <div class="grid">${list.map((f, i) => `<button class="card st-${f.status}" data-act="sel" data-i="${i}">
-        <span class="paper"><img src="${esc(f.src)}" alt="" loading="lazy"></span>
+        <span class="paper"><img src="${pic(f.src)}" alt="" loading="lazy"></span>
         <span class="meta"><span>${no(i)}</span><span class="tag ${f.new ? 'new' : f.status}">${f.new ? '新上傳' : BADGE[f.status]}</span></span></button>`).join('')}</div>
       ${F.sel != null ? flashDrawer(F.sel) : dirty() ? reviewBar() : ''}`;
   }
@@ -149,7 +162,7 @@
     const f = draft.flashes[i];
     return `<div class="scrim" data-act="close"></div>
       <div class="drawer" role="dialog" aria-label="Flash ${no(i)}">
-        <div class="d-head"><img src="${esc(f.src)}" alt=""><div><b>Flash ${no(i)}</b><span>${f.new ? '新上傳，還沒發布' : '網站上現在：' + BADGE[saved.flashes.find((x) => x.id === f.id)?.status]}</span></div></div>
+        <div class="d-head"><img src="${pic(f.src)}" alt=""><div><b>Flash ${no(i)}</b><span>${f.new ? '新上傳，還沒發布' : '網站上現在：' + BADGE[saved.flashes.find((x) => x.id === f.id)?.status]}</span></div></div>
         <p class="label">這張圖稿</p>
         <div class="seg">${Object.keys(BADGE).map((s) => `<button class="${f.status === s ? 'on' : ''}" data-act="fstatus" data-v="${s}">${BADGE[s]}</button>`).join('')}</div>
         <p class="hint">${HINT[f.status]}</p>
@@ -170,7 +183,7 @@
       <p class="lead">點一張照片：改標題、藏起來或調順序。網站上照這個順序排，前 8 張最顯眼。</p>
       <label class="add">＋ 上傳作品照<input type="file" accept="image/*" multiple data-add="work" hidden></label>
       <div class="grid sq">${list.map((w, i) => `<button class="card ${w.hidden ? 'st-hidden' : ''}" data-act="sel" data-i="${i}">
-        <span class="photo"><img src="${esc(w.src)}" alt="" loading="lazy"></span>
+        <span class="photo"><img src="${pic(w.src)}" alt="" loading="lazy"></span>
         <span class="meta"><span class="t">${esc(w.title) || '<em>還沒寫標題</em>'}</span>${w.new ? '<span class="tag new">新上傳</span>' : w.hidden ? '<span class="tag hidden">藏起來</span>' : ''}</span></button>`).join('')}</div>
       ${F.sel != null ? workDrawer(F.sel) : dirty() ? reviewBar() : ''}`;
   }
@@ -178,7 +191,7 @@
     const w = draft.work[i];
     return `<div class="scrim" data-act="close"></div>
       <div class="drawer" role="dialog" aria-label="作品照片">
-        <div class="d-head"><img src="${esc(w.src)}" alt=""><div><b>${esc(w.title) || '新作品'}</b><span>${w.new ? '新上傳，還沒發布' : '第 ' + (i + 1) + ' 張'}</span></div></div>
+        <div class="d-head"><img src="${pic(w.src)}" alt=""><div><b>${esc(w.title) || '新作品'}</b><span>${w.new ? '新上傳，還沒發布' : '第 ' + (i + 1) + ' 張'}</span></div></div>
         <div class="field"><label for="wt">標題</label><p class="hint">花 · 位置，例如 Peony · Back。中英文網站都顯示這一句。</p>
           <input class="input" id="wt" data-bind="work.${i}.title" value="${esc(w.title)}" placeholder="Peony · Back"></div>
         <p class="label">網站上</p>
@@ -272,12 +285,13 @@
     const list = changes();
     if (!list.length) { toast('沒有改動'); return; }
     const clean = JSON.parse(JSON.stringify(draft, (k, v) => (k === 'new' ? undefined : v)));
-    const ups = [...draft.flashes, ...draft.work].filter((x) => x.new).map((x) => ({ id: x.id, url: x.src, blob: uploads.get(x.src) }));
+    const ups = [...draft.flashes.map((x) => ['flash', x]), ...draft.work.map((x) => ['work', x])].filter(([, x]) => x.new).map(([kind, x]) => ({ id: x.id, kind, url: x.src, blob: uploads.get(x.src) }));
     F = { step: 'publishing', stage: ups.length ? 0 : 1, msg: '準備中…' };
     render();
     try {
       const r = await API.publish(clean, ups, list, (m) => { F.msg = m; F.stage = /上傳/.test(m) ? 0 : 1; render(); });
-      saved = await API.load(); draft = structuredClone(saved); recent = await API.recent();
+      for (const [url, path] of r.swap || []) localSrc.set(path, url);
+      saved = r.content; draft = structuredClone(saved); recent = await API.recent().catch(() => recent);
       F.stage = 2; F.msg = '網站更新中，大約一分鐘…'; render();
       for (;;) {
         const s = await API.status(r.id);
@@ -394,12 +408,25 @@
     e.preventDefault();
     const fd = new FormData(e.target);
     const btn = e.target.querySelector('button');
+    if (e.target.dataset.form === 'invite') {
+      if (fd.get('p') !== fd.get('p2')) { toast('兩次打的密碼不一樣'); return; }
+      btn.disabled = true; btn.textContent = '設定中…';
+      try { me = await API.acceptInvite(inviteToken(), fd.get('p')); history.replaceState(null, '', location.pathname + location.search); render(true); }
+      catch (err) { toast(err.message); btn.disabled = false; btn.textContent = '設定並進入'; }
+      return;
+    }
     btn.disabled = true; btn.textContent = '登入中…';
     try { me = await API.login(fd.get('u').trim(), fd.get('p')); render(true); }
     catch (err) { toast(err.message || '登入失敗'); btn.disabled = false; btn.textContent = '登入'; }
   });
 
+  const inviteToken = () => (location.hash.match(/^#\/invite\/([\w-]{20,})$/) || [])[1];
   async function render(nav = false) {
+    const tok = inviteToken();
+    if (tok) {
+      if (nav) { F = {}; app.innerHTML = inviteScreen(); try { F.invite = await API.invite(tok); } catch (e) { F.err = e.message; } }
+      app.innerHTML = inviteScreen(); return;
+    }
     if (!me) { app.innerHTML = login(); return; }
     if (!saved) {
       app.innerHTML = '<p class="loading">載入中…</p>';
