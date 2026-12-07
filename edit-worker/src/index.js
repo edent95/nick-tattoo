@@ -120,7 +120,7 @@ async function publish(env, user, { content, images = [], summary = [], test = f
     return { path: im.path, mode: '100644', type: 'blob', sha: im.sha };
   });
   const lines = summary.map((s) => String(s).replace(/\s+/g, ' ').slice(0, 160)).slice(0, 30);
-  const msg = `edit: ${(lines.join('；') || '更新內容').slice(0, 100)}${test ? ' [test]' : ''}\n\n${lines.map((l) => `- ${l}`).join('\n')}\n\n由 ${user.name}(${user.username})${MARK}`;
+  const msg = `content: ${(lines.join('；') || '更新內容').slice(0, 100)}${test ? ' [test]' : ''}\n\n${lines.map((l) => `- ${l}`).join('\n')}\n\n由 ${user.name}(${user.username})${MARK}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     const ref = await gh(env, `/git/ref/heads/${BRANCH}`);
     const head = await gh(env, `/git/commits/${ref.object.sha}`);
