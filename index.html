@@ -189,6 +189,7 @@ section{padding:clamp(72px,12vw,140px) clamp(16px,4vw,40px)}
 .notice{position:fixed;inset:0 0 auto;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;background:#000;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-align:center;border-bottom:1px solid var(--line)}
 .notice i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
+.notice[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.notice i{animation:none}}
 
 /* process */
@@ -255,6 +256,17 @@ section{padding:clamp(72px,12vw,140px) clamp(16px,4vw,40px)}
 
 footer{border-top:1px solid var(--line);padding:40px clamp(16px,4vw,40px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
 footer a{text-decoration:none}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.foot-links b{font-weight:400;text-transform:none;letter-spacing:.04em}
+/* other ways to reach Nick, filled from content.json; empty ones are left out */
+.contact{list-style:none;margin:28px auto 0;max-width:520px;border-top:1px solid var(--line);text-align:left}
+.contact:empty{display:none}
+.contact li{border-bottom:1px solid var(--line)}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;text-decoration:none;font-size:13px;letter-spacing:.08em;min-height:48px;transition:color .2s,padding .3s}
+.contact a span{color:var(--muted)}
+.contact a b{font-weight:400;color:var(--ink);text-transform:none;letter-spacing:.04em;overflow-wrap:anywhere;text-align:right}
+.contact a:hover{padding-left:8px}
+.contact a:hover span{color:var(--ink)}
 footer a:hover{color:var(--ink)}
 
 /* lightbox */
@@ -304,7 +316,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
     <p class="mono kicker">Fine line · Floral · Brushwork</p>
     <h1 class="display">Nick Tattoo<br>Studio</h1>
     <p class="sub" data-text="hero"><span lang="zh-Hant">從身體的線條開始，慢慢變成屬於你的樣子。</span><span lang="en">It starts with the lines of your body, and slowly becomes yours.</span></p>
-    <a class="btn" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">私訊預約</span><span lang="en">Book via DM</span></a>
+    <a class="btn" data-ig="dm" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">私訊預約</span><span lang="en">Book via DM</span></a>
   </div>
   <span class="scroll-cue mono">Scroll</span>
 </header>
@@ -316,7 +328,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
         <p class="mono kicker">Selected work</p>
         <h2 class="display h2 shine" style="margin:0">Work</h2>
       </div>
-      <a class="mono" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener"><span lang="zh-Hant">更多作品</span><span lang="en">More work</span> · Instagram @nick.ink_ →</a>
+      <a class="mono" data-ig="profile" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener"><span lang="zh-Hant">更多作品</span><span lang="en">More work</span> · Instagram <span class="ig-h">@nick.ink_</span> →</a>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -334,7 +346,7 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
           <p lang="zh-Hant">Nick 畫好的現成設計（Flash）。看到喜歡的，截圖私訊「認領」就可以。</p>
           <p lang="en">Ready-made designs drawn by Nick. See one you love? Screenshot it and DM to claim.</p>
         </div>
-        <p style="margin-top:24px"><a class="btn" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener"><span lang="zh-Hant">私訊認領</span><span lang="en">DM to claim</span></a></p>
+        <p style="margin-top:24px"><a class="btn" data-ig="dm" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">私訊認領</span><span lang="en">DM to claim</span></a></p>
       </div>
     </div>
     <div class="flash-grid" id="flashGrid"></div>
@@ -441,14 +453,15 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
       <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M3 16h34v10H3z"/><path class="d" pathLength="1" d="M8 16v4M13 16v6M18 16v4M23 16v6M28 16v4M33 16v6"/><path class="loop l-slide fillr" d="M8 30l3-4 3 4z"/></svg><span><span lang="zh-Hant">大概尺寸</span><span lang="en">Rough size</span></span><i>✓</i></li>
       <li><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="d" pathLength="1" d="M5 8h30v24H5z"/><path class="d" pathLength="1" d="M5 28l9-9 7 7 4-4 10 10"/><circle class="loop l-glint fillr" cx="27" cy="15" r="3"/></svg><span><span lang="zh-Hant">參考圖（有的話）</span><span lang="en">Reference images, if any</span></span><i>✓</i></li>
     </ol>
-    <a class="btn" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">Instagram 私訊 @nick.ink_</span><span lang="en">DM @nick.ink_ on Instagram</span></a>
-    <p class="loc" data-text="place"><b>Pandan Perdana, Kuala Lumpur</b><span lang="zh-Hant">私人工作室 · 預約確認後提供詳細地址</span><span lang="en">Private home studio · full address sent after booking</span></p>
+    <a class="btn" data-ig="dm" href="https://ig.me/m/nick.ink_" target="_blank" rel="noopener"><span lang="zh-Hant">Instagram 私訊 <span class="ig-h">@nick.ink_</span></span><span lang="en">DM <span class="ig-h">@nick.ink_</span> on Instagram</span></a>
+    <ul class="contact mono" id="contact" aria-label="Contact"></ul>
+    <p class="loc" data-text="place"><b id="area">Pandan Perdana, Kuala Lumpur</b><span lang="zh-Hant">私人工作室 · 預約確認後提供詳細地址</span><span lang="en">Private home studio · full address sent after booking</span></p>
   </div>
 </section>
 
 <footer class="mono">
   <span>© <span id="yr">2026</span> Nick Tattoo Studio · Kuala Lumpur</span>
-  <a href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener">Instagram @nick.ink_</a>
+  <span class="foot-links" id="footLinks"><a data-ig="profile" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener">Instagram <span class="ig-h">@nick.ink_</span></a></span>
 </footer>
 
 <dialog id="lb" aria-label="Work">
@@ -527,8 +540,26 @@ function renderNotice(n){
   const fit=()=>document.documentElement.style.setProperty('--nh',(on?el.offsetHeight:0)+'px');
   fit();addEventListener('resize',fit);
 }
+// Malaysian numbers read better grouped: +60 12-345 6789 / +60 11-2345 6789
+const waShow=d=>{if(!d.startsWith('60'))return '+'+d;const r=d.slice(2);return r.length===10?`+60 ${r.slice(0,2)}-${r.slice(2,6)} ${r.slice(6)}`:r.length===9?`+60 ${r.slice(0,2)}-${r.slice(2,5)} ${r.slice(5)}`:'+'+d};
+function renderContact(c){
+  if(!c)return;
+  const ig=/^[A-Za-z0-9._]{1,30}$/.test(c.instagram||'')?c.instagram:'nick.ink_';
+  document.querySelectorAll('[data-ig="dm"]').forEach(a=>a.href='https://ig.me/m/'+ig);
+  document.querySelectorAll('[data-ig="profile"]').forEach(a=>a.href=`https://www.instagram.com/${ig}/`);
+  document.querySelectorAll('.ig-h').forEach(s=>s.textContent='@'+ig);
+  if(c.area)document.getElementById('area').textContent=c.area;
+  const wa=/^\d{8,15}$/.test(c.whatsapp||'')?c.whatsapp:'',mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email||'')?c.email:'';
+  const rows=[
+    wa&&['WhatsApp',waShow(wa),'https://wa.me/'+wa,true],
+    mail&&['Email',mail,'mailto:'+mail,false],
+    ['Instagram','@'+ig,`https://www.instagram.com/${ig}/`,true],
+  ].filter(Boolean);
+  document.getElementById('contact').innerHTML=rows.map(([k,v,href,ext])=>`<li><a href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}><span>${k}</span><b>${esc(v)}</b></a></li>`).join('');
+  document.getElementById('footLinks').innerHTML=rows.map(([k,v,href,ext])=>`<a href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${k} <b>${esc(v)}</b></a>`).join('');
+}
 const content=fetch('/content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(c=>{
-  renderNotice(c.notice);renderText(c.text);renderWork(c.work);renderFlashes(c.flashes);
+  renderNotice(c.notice);renderText(c.text);renderContact(c.contact);renderWork(c.work);renderFlashes(c.flashes);
 }).catch(e=>console.error('content.json',e));
 document.getElementById('lbClose').onclick=()=>lb.close();
 document.getElementById('lbPrev').onclick=()=>show(cur-1);

@@ -36,6 +36,14 @@ if (c) {
     if (!t?.zh?.trim() || !t?.en?.trim()) problems.push(`text.${k} 中英要都有`)
     else if (CJK.test(t.en)) problems.push(`text.${k} 的英文裡有中文`)
   }
+  const k = c.contact
+  if (!k || typeof k !== 'object') problems.push('content.json 沒有 contact')
+  else {
+    if (k.whatsapp && !/^\d{8,15}$/.test(k.whatsapp)) problems.push(`WhatsApp 號碼格式不對(只放數字、含國碼):${k.whatsapp}`)
+    if (k.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k.email)) problems.push(`Email 格式不對:${k.email}`)
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(k.instagram || '')) problems.push(`Instagram 帳號格式不對:${k.instagram}`)
+    if (!k.area?.trim() || k.area.length > 60 || CJK.test(k.area)) problems.push('地區要寫、英文、60 字以內')
+  }
   const n = c.notice
   if (!n || typeof n.on !== 'boolean') problems.push('notice 格式不對')
   else {

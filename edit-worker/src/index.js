@@ -102,13 +102,24 @@ function checkContent(c, exists) {
     if (n.zh.length > 200 || n.en.length > 300) bad.push('公告太長了');
     if (n.until && !/^\d{4}-\d\d-\d\d$/.test(n.until)) bad.push('公告的撤下日期不對');
   }
+  // 聯絡方式:舊版內容沒有這一塊時用網站原本的值
+  const k = { whatsapp: '', email: '', instagram: 'nick.ink_', area: 'Pandan Perdana, Kuala Lumpur', ...(c.contact && typeof c.contact === 'object' ? c.contact : {}) };
+  for (const f of ['whatsapp', 'email', 'instagram', 'area']) if (typeof k[f] !== 'string') bad.push('聯絡方式格式不對');
+  if (!bad.length) {
+    k.whatsapp = k.whatsapp.trim(); k.email = k.email.trim(); k.instagram = k.instagram.trim().replace(/^@/, ''); k.area = k.area.trim();
+    if (k.whatsapp && !/^\d{8,15}$/.test(k.whatsapp)) bad.push('WhatsApp 號碼要含國碼、只有數字，例如 60123456789');
+    if (k.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k.email)) bad.push('Email 格式不對');
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(k.instagram)) bad.push('Instagram 帳號格式不對');
+    if (!k.area || k.area.length > 60 || CJK.test(k.area)) bad.push('地區要用英文寫，60 字以內');
+  }
   if (bad.length) throw new HttpError(400, bad.slice(0, 3).join('、'));
   // 只留認得的欄位:前端多帶的東西不寫進網站
   return {
     notice: { on: n.on, zh: n.zh.trim(), en: n.en.trim(), until: n.until },
     flashes: c.flashes.map(({ id, src, status }) => ({ id, src, status })),
     work: c.work.map(({ id, src, title, hidden }) => ({ id, src, title: title.trim(), hidden })),
-    text: Object.fromEntries(['hero', 'about', 'book', 'place'].map((k) => [k, { zh: c.text[k].zh.trim(), en: c.text[k].en.trim() }])),
+    text: Object.fromEntries(['hero', 'about', 'book', 'place'].map((t) => [t, { zh: c.text[t].zh.trim(), en: c.text[t].en.trim() }])),
+    contact: { whatsapp: k.whatsapp, email: k.email, instagram: k.instagram, area: k.area },
   };
 }
 
