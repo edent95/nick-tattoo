@@ -12,7 +12,7 @@ index.html(HTML + CSS + JS 全在一个文件) + assets/  →  推到 main  → 
 
 **三件必须先知道的事:**
 
-1. **合并进 main 就是上线。** GitHub Pages 直接发布 main,没有预发环境;合并前要用户点头。
+1. **合并进 main 就是上线,而且合并是自动的。** GitHub Pages 直接发布 main,没有预发环境;PR 检查全过,面板就自动合并(用户 2026-12-07 定)。要用户先看的改动开草稿 PR。
 2. **仓库是公开的。** 日志、AGENTS.md 谁都看得到:不写客户资料、价格、私人信息。`_config.yml` 的 `exclude` 让这些工作文件不出现在 nick.tattoo 上,新增工作文件要加进去。
 3. **`CNAME` 不要动**(绑定 nick.tattoo;删掉域名就断)。
 
@@ -43,7 +43,12 @@ node /Users/MacBookPro/Developer/Project/personal-dashboard/scripts/wt.mjs previ
 
 ## 4. 改完怎么自证
 
-没有测试。起预览后截桌面 1280 / 手机 390 两档,确认 `document.documentElement.scrollWidth` 不超过视口、控制台没有报错、放大层能开能翻页(技能 `preview-selfcheck`)。
+```bash
+npm run check   # 本地引用的文件都在、作品图与 Flash 图稿齐、中英成对、CNAME 没动、日志没重号
+```
+
+同一条命令就是 PR 上的检查(`.github/workflows/ci.yml`,跑在 ubuntu-latest;公开仓库不上 M1)。
+它查不出版面问题:起预览后截桌面 1280 / 手机 390 两档,确认没有横向溢出、控制台没有报错、放大层能开能翻页(技能 `preview-selfcheck`)。
 
 ## 5. 改完必须补日志
 
@@ -54,7 +59,7 @@ node /Users/MacBookPro/Developer/Project/personal-dashboard/scripts/wt.mjs previ
 
 | 现象 | 真相 |
 |---|---|
-| PR 开了没有自动合并 | 仓库没有 `pull_request` 检查,面板不会自动合并;要用户说合并才合 |
+| PR 检查过了就被合并、站也跟着更新 | 用户 2026-12-07 定:这个仓库走面板自动合并。检查全过 = 自动合并 = 上线,所以**没看过预览的改动先开草稿 PR** |
 | `wt.mjs preview` 说认不出怎么起 | 那个分支早于 `.worktree-preview.json` 加入,从最新 main 起分支 |
 
 ## 7. 还没做的

@@ -12,7 +12,7 @@ links:
   ui: https://nick.tattoo
   repo: https://github.com/edent95/nick-tattoo
 milestones:
-  - { name: "给仓库接 pull_request 检查(现在没有 CI,面板不会自动合并)", done: false }
+  - { name: "Flash 图稿被认领后怎么标记(已认领 / 下架),等用户定", done: false }
 ---
 
 # Nick Tattoo Studio 网站 开发日志
