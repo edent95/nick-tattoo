@@ -38,6 +38,7 @@
         const saved = sessionStorage.getItem(KEY);
         if (saved) ({ content, recent } = JSON.parse(saved));
         else content = await (await fetch('/content.json', { cache: 'no-store' })).json();
+        if (!content.contact) content.contact = { whatsapp: '', email: '', instagram: 'nick.ink_', area: 'Pandan Perdana, Kuala Lumpur' };
         learn(content);
       }
       return structuredClone(content);

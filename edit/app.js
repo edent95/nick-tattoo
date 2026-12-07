@@ -53,6 +53,10 @@
   const fullwidth = (s) => s.replace(/([㐀-鿿　-〿＀-￯])\s*([,.?!:;])[ \t]*/g, (m, a, b) => a + FW[b]);
   const hasCJK = (s) => /[㐀-鿿]/.test(s);
 
+  // WhatsApp:存成只有數字、含國碼(60…);畫面上顯示成 +60…
+  const waNorm = (s) => { let d = String(s || '').replace(/[^\d+]/g, ''); if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('0')) d = '60' + d.slice(1); return d.replace(/\D/g, ''); };
+  const waShow = (d) => { if (!d) return ''; if (!d.startsWith('60')) return '+' + d; const r = d.slice(2); return r.length === 10 ? `+60 ${r.slice(0, 2)}-${r.slice(2, 6)} ${r.slice(6)}` : r.length === 9 ? `+60 ${r.slice(0, 2)}-${r.slice(2, 5)} ${r.slice(5)}` : '+' + d; };
+
   function setPath(path, value) {
     const keys = path.split('.');
     let o = draft;
@@ -80,6 +84,7 @@
     for (const [k, label] of TEXT) {
       if (draft.text[k].zh !== saved.text[k].zh || draft.text[k].en !== saved.text[k].en) out.push(`改了「${label}」`);
     }
+    if (JSON.stringify(draft.contact) !== JSON.stringify(saved.contact)) out.push('改了聯絡方式');
     const n = draft.notice, o = saved.notice;
     if (n.on && !o.on) out.push(`掛上公告：「${n.zh}」`);
     else if (!n.on && o.on) out.push('撤下公告');
@@ -207,11 +212,23 @@
     if (F.step === 'preview') return textPreview();
     const L = F.lang || 'zh';
     return `${top('文字資料')}
+      <section class="pv">
+        <h3>聯絡方式</h3>
+        <p class="hint">不用翻譯。空著的那項網站上就不顯示。</p>
+        <div class="field"><label for="c-wa">WhatsApp 號碼</label><p class="hint">例如 012-345 6789，會自動加上馬來西亞國碼。</p>
+          <input class="input" id="c-wa" type="tel" inputmode="tel" autocomplete="tel" data-bind="contact.whatsapp" value="${esc(waShow(draft.contact.whatsapp))}" placeholder="012-345 6789"></div>
+        <div class="field"><label for="c-em">Email</label>
+          <input class="input" id="c-em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" data-bind="contact.email" value="${esc(draft.contact.email)}" placeholder="name@example.com"></div>
+        <div class="field"><label for="c-ig">Instagram 帳號</label><p class="hint">預約與認領的按鈕都會連到這個帳號。</p>
+          <input class="input" id="c-ig" autocapitalize="none" data-bind="contact.instagram" value="${esc(draft.contact.instagram)}" placeholder="nick.ink_"></div>
+        <div class="field"><label for="c-ar">地區（英文）</label><p class="hint">預約那一節的大字，不要寫詳細地址。</p>
+          <input class="input" id="c-ar" data-bind="contact.area" value="${esc(draft.contact.area)}" placeholder="Pandan Perdana, Kuala Lumpur"></div>
+      </section>
       ${langSeg(L)}
-      <p class="lead">只寫一種語言就好，另一種會自動翻譯，發布前可以再改。</p>
+      <p class="lead">下面幾段只寫一種語言就好，另一種會自動翻譯，發布前可以再改。</p>
       ${TEXT.map(([k, label, hint, rows]) => `<div class="field"><label for="t-${k}">${label}</label><p class="hint">${hint}</p>
         <textarea class="input" id="t-${k}" rows="${rows}" data-bind="text.${k}.${L}" lang="${L === 'zh' ? 'zh-Hant' : 'en'}">${esc(draft.text[k][L])}</textarea></div>`).join('')}
-      ${bar(`<button class="btn" data-act="translate" data-v="text" ${F.busy ? 'disabled' : ''}>${F.busy ? '翻譯中…' : '下一步：翻譯並預覽 →'}</button>`)}`;
+      ${bar(`<button class="btn" data-act="translate" data-v="text" ${F.busy ? 'disabled' : ''}>${F.busy ? '翻譯中…' : '下一步：預覽 →'}</button>`)}`;
   }
   function textPreview() {
     return `${top('預覽')}
@@ -310,6 +327,12 @@
     const L = F.lang || 'zh', O = L === 'zh' ? 'en' : 'zh';
     const fields = {};
     if (kind === 'text') {
+      const ct = draft.contact;
+      ct.whatsapp = waNorm(ct.whatsapp); ct.email = ct.email.trim(); ct.instagram = ct.instagram.trim().replace(/^@/, ''); ct.area = ct.area.trim();
+      if (ct.whatsapp && !/^\d{8,15}$/.test(ct.whatsapp)) { toast('WhatsApp 號碼好像不對，例如 012-345 6789'); return; }
+      if (ct.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct.email)) { toast('Email 格式不對'); return; }
+      if (!/^[A-Za-z0-9._]{1,30}$/.test(ct.instagram)) { toast('Instagram 帳號只能有英文、數字、點和底線'); return; }
+      if (!ct.area || hasCJK(ct.area)) { toast('地區請用英文寫'); return; }
       for (const [k, label] of TEXT) {
         let v = draft.text[k][L].trim();
         if (!v) { toast(`「${label}」不能空著`); return; }
@@ -318,7 +341,10 @@
         draft.text[k][L] = v;
         if (v !== saved.text[k][L]) fields[k] = v;
       }
-      if (!Object.keys(fields).length) { toast('還沒改任何字'); return; }
+      if (!Object.keys(fields).length) {
+        if (!dirty()) { toast('還沒改任何東西'); render(); return; }
+        F.step = 'confirm'; render(); scrollTo(0, 0); return; // 只改了聯絡方式:不用翻譯,直接確認
+      }
     } else {
       let v = draft.notice[L].trim();
       if (!v) { toast('公告內容還是空的'); return; }
@@ -431,6 +457,7 @@
     if (!saved) {
       app.innerHTML = '<p class="loading">載入中…</p>';
       saved = await API.load(); recent = await API.recent();
+      saved.contact ||= { whatsapp: '', email: '', instagram: 'nick.ink_', area: 'Pandan Perdana, Kuala Lumpur' }; // 舊內容沒有這塊
       draft = structuredClone(saved);
     }
     if (nav) { F = {}; leaving = false; draft = structuredClone(saved); scrollTo(0, 0); }
