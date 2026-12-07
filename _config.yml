@@ -1,0 +1,12 @@
+# GitHub Pages builds this repo with Jekyll. Keep the working files out of the published site:
+# only index.html, assets/ and the icons should be reachable on nick.tattoo.
+exclude:
+  - log.md
+  - logs
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - scripts
+  - package.json
+  - home.html
+  - .worktree-preview.json
