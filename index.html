@@ -143,11 +143,22 @@ section{padding:clamp(72px,12vw,140px) clamp(16px,4vw,40px)}
 .tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;
   background:radial-gradient(circle 55% at var(--gx) var(--gy),rgba(255,255,255,.75),rgba(255,255,255,.12) 45%,transparent 70%)}
 .tile:hover::after{opacity:1}
-.tile:hover img,.tile:focus-visible img{filter:grayscale(0);transform:scale(1.04)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.04)}
+/* ink wash: each photo blooms onto the page like ink dropped on rice paper, then colour bleeds in from where the pointer enters */
+@property --s{syntax:'<length>';inherits:false;initial-value:0px}
+.tile{container-type:inline-size;--ox:50cqw;--oy:50cqw;--hx:50cqw;--hy:50cqw;
+  --blob:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='f' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='38'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cg filter='url(%23f)'%3E%3Ccircle cx='100' cy='100' r='58'/%3E%3Ccircle cx='166' cy='66' r='9'/%3E%3Ccircle cx='38' cy='148' r='7'/%3E%3Ccircle cx='152' cy='162' r='5'/%3E%3Ccircle cx='34' cy='58' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+.tile img,.tile .wash{-webkit-mask-image:var(--blob);mask-image:var(--blob);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--s) var(--s);mask-size:var(--s) var(--s)}
+.tile img{-webkit-mask-position:calc(var(--ox) - var(--s)/2) calc(var(--oy) - var(--s)/2);mask-position:calc(var(--ox) - var(--s)/2) calc(var(--oy) - var(--s)/2);
+  transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1),--s 2.6s cubic-bezier(.5,.05,.35,1) var(--d,0s)}
+.tile.in img{--s:310cqw}
+.tile .wash{position:absolute;inset:0;background:center/cover;filter:saturate(1.3) contrast(1.05);pointer-events:none;transition:--s .7s cubic-bezier(.4,0,.6,1),transform .8s cubic-bezier(.2,.7,.2,1);
+  -webkit-mask-position:calc(var(--hx) - var(--s)/2) calc(var(--hy) - var(--s)/2);mask-position:calc(var(--hx) - var(--s)/2) calc(var(--hy) - var(--s)/2)}
+.tile:hover .wash,.tile:focus-visible .wash{--s:300cqw;transform:scale(1.04);transition:--s 1.8s cubic-bezier(.4,.05,.35,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .tile .cap{position:absolute;left:10px;bottom:8px;opacity:0;transition:opacity .3s;text-shadow:0 1px 6px #000;z-index:1}
 .tile:hover .cap,.tile:focus-visible .cap{opacity:1}
 .tile:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
-@media (hover:none){.tile img{filter:grayscale(.15)}.tile .cap{opacity:1}}
+@media (hover:none){.tile img{filter:grayscale(.15)}.tile .cap{opacity:1}.tile .wash{display:none}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
@@ -467,7 +478,10 @@ WORK.forEach(([f,cap],i)=>{
   const b=document.createElement('button');
   b.className='tile reveal';b.style.transitionDelay=(i%4)*90+'ms';
   b.setAttribute('aria-label','Enlarge: '+cap);
-  b.innerHTML=`<img src="assets/work/${f}.jpg" alt="${cap} tattoo" loading="lazy"><span class="cap mono">${cap}</span>`;
+  b.innerHTML=`<img src="assets/work/${f}.jpg" alt="${cap} tattoo" loading="lazy"><span class="wash" style="background-image:url(assets/work/${f}.jpg)" aria-hidden="true"></span><span class="cap mono">${cap}</span>`;
+  // ink lands somewhere a little off-centre on each photo; colour bleeds from where the pointer comes in
+  b.style.setProperty('--ox',(30+Math.random()*40).toFixed(1)+'cqw');b.style.setProperty('--oy',(30+Math.random()*40).toFixed(1)+'cqw');b.style.setProperty('--d',(i%4)*.12+'s');
+  b.addEventListener('pointerenter',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--hx',(e.clientX-r.left)/r.width*100+'cqw');b.style.setProperty('--hy',(e.clientY-r.top)/r.width*100+'cqw')});
   b.onclick=()=>openLb(i);
   // glare follows the pointer
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)/r.width*100+'%');b.style.setProperty('--gy',(e.clientY-r.top)/r.height*100+'%')});
