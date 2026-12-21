@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NICK TATTOO STUDIO · Fine line · Floral · Brushwork · Kuala Lumpur</title>
-<meta name="description" content="Nick Tattoo Studio：吉隆坡 Pandan Perdana 的私人紋身工作室。細線、花卉與 Brushwork，也做 Freehand。Instagram 私訊 @nick.ink_ 預約。">
+<title>Nick Tattoo Studio 紋身 · Fine line &amp; brushwork tattoo, Kuala Lumpur</title>
+<meta name="description" content="Nick Tattoo Studio：吉隆坡 Pandan Perdana 的私人紋身工作室。細線、花卉與 Brushwork，也做 Freehand。Fine line, floral and brushwork tattoos by Nick in Kuala Lumpur. Instagram @nick.ink_">
 <meta property="og:title" content="NICK TATTOO STUDIO">
 <meta property="og:description" content="Fine line · Floral · Brushwork. Pandan Perdana, Kuala Lumpur. Booking via Instagram @nick.ink_">
 <meta property="og:image" content="https://nick.tattoo/assets/work/peony-back.jpg">
 <meta property="og:url" content="https://nick.tattoo/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://nick.tattoo/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TattooParlor","@id":"https://nick.tattoo/#studio","name":"Nick Tattoo Studio","url":"https://nick.tattoo/","image":"https://nick.tattoo/assets/work/peony-back.jpg","description":"Private tattoo studio for fine line, floral, brushwork and freehand tattoos. By appointment.","address":{"@type":"PostalAddress","addressLocality":"Pandan Perdana, Kuala Lumpur","addressCountry":"MY"},"areaServed":"Kuala Lumpur","sameAs":["https://www.instagram.com/nick.ink_/"]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8RGN2Y49V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(location.hostname==='nick.tattoo'){gtag('js',new Date());gtag('config','G-Y8RGN2Y49V')}</script>
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -461,6 +464,8 @@ dialog .count{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);col
 
 <footer class="mono">
   <span>© <span id="yr">2026</span> Nick Tattoo Studio · Kuala Lumpur</span>
+  <span><a href="https://malaysia.nick.tattoo/zh/" lang="zh-Hant">馬來西亞紋身指南</a><a href="https://malaysia.nick.tattoo/en/" lang="en">Malaysia Tattoo Guide</a></span>
+  <span lang="zh-Hant">本站用 Google Analytics 統計瀏覽</span><span lang="en">This site uses Google Analytics</span>
   <span class="foot-links" id="footLinks"><a data-ig="profile" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener">Instagram <span class="ig-h">@nick.ink_</span></a></span>
 </footer>
 
@@ -561,6 +566,10 @@ function renderContact(c){
 const content=fetch('/content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(c=>{
   renderNotice(c.notice);renderText(c.text);renderContact(c.contact);renderWork(c.work);renderFlashes(c.flashes);
 }).catch(e=>console.error('content.json',e));
+// a tap on WhatsApp / Instagram / email = GA4 event "contact" (the key event)
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.href,
+  m=/^https:\/\/wa\.me\//.test(h)?'whatsapp':/^https:\/\/(ig\.me|(www\.)?instagram\.com)\//.test(h)?'instagram':/^mailto:/.test(h)?'email':'';
+  if(m)gtag('event','contact',{method:m})});
 document.getElementById('lbClose').onclick=()=>lb.close();
 document.getElementById('lbPrev').onclick=()=>show(cur-1);
 document.getElementById('lbNext').onclick=()=>show(cur+1);
